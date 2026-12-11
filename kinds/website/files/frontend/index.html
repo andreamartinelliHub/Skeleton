@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come funziona un sito</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Come funziona un sito</h1>
+    <p class="lead">Questa pagina spiega i siti usando sé stessa: ciò che leggi è il frontend, i pulsanti parlano con il backend.</p>
+    <nav>
+      <a href="#viaggio">Il viaggio</a>
+      <a href="#frontend">Frontend</a>
+      <a href="#backend">Backend</a>
+      <a href="#mente">Come ragionare</a>
+      <a href="#struttura">Struttura</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="viaggio">
+      <h2>1. Il viaggio di una richiesta</h2>
+      <p>Quando apri un indirizzo, succedono cinque cose in fila.</p>
+      <ol class="journey">
+        <li><b>Indirizzo</b><span>scrivi <code>localhost:8000</code>: nome del computer e porta.</span></li>
+        <li><b>DNS</b><span>il nome diventa un numero (IP). Per <code>localhost</code> è il tuo computer.</span></li>
+        <li><b>Richiesta HTTP</b><span>il browser chiede <code>GET /index.html</code>.</span></li>
+        <li><b>Risposta</b><span>il server manda un codice (<code>200</code> = ok) e il file.</span></li>
+        <li><b>Costruzione</b><span>il browser legge l'HTML, chiede CSS e JS, e disegna la pagina.</span></li>
+      </ol>
+      <p class="note">Apri gli strumenti del browser (F12 → Rete) e ricarica: vedi le tre richieste di questa pagina. Il terminale del server le stampa tutte.</p>
+    </section>
+
+    <section id="frontend">
+      <h2>2. Frontend: tre linguaggi, tre ruoli</h2>
+      <div class="cards">
+        <article><h3>HTML</h3><p><b>Cosa c'è.</b> Titoli, paragrafi, pulsanti. È la struttura.</p></article>
+        <article><h3>CSS</h3><p><b>Come appare.</b> Colori, spazi, disposizione. Non cambia il contenuto.</p></article>
+        <article><h3>JavaScript</h3><p><b>Cosa fa.</b> Reagisce ai clic, chiede dati al server, cambia la pagina.</p></article>
+      </div>
+      <div class="demo">
+        <p>Prova: lo stesso HTML con un altro CSS, e un elemento aggiunto da JavaScript.</p>
+        <button id="toggle-style">Cambia solo il CSS</button>
+        <button id="add-item">Aggiungi un elemento con JS</button>
+        <ul id="items"><li>elemento scritto nell'HTML</li></ul>
+      </div>
+    </section>
+
+    <section id="backend">
+      <h2>3. Backend: il server che risponde</h2>
+      <p>Il frontend è uguale per tutti. Il backend calcola una risposta a ogni richiesta, e tiene i dati condivisi.</p>
+      <div class="demo api">
+        <div class="buttons">
+          <button data-method="GET" data-url="/api/time">GET /api/time</button>
+          <button data-method="POST" data-url="/api/echo" data-body="echo">POST /api/echo</button>
+          <input id="echo" value="ciao server" aria-label="testo da mandare">
+          <button data-method="GET" data-url="/api/visits">GET /api/visits</button>
+          <button data-method="POST" data-url="/api/visits">POST /api/visits</button>
+          <button data-method="GET" data-url="/api/slow?ms=800">GET /api/slow?ms=800</button>
+          <button data-method="GET" data-url="/api/nothing">GET /api/nothing</button>
+        </div>
+        <pre id="exchange">Premi un pulsante: qui compaiono richiesta e risposta.</pre>
+      </div>
+      <ul class="facts">
+        <li><b>Statico</b>: questa pagina, <code>style.css</code> e <code>app.js</code> partono dal server così come sono.</li>
+        <li><b>Dinamico</b>: <code>/api/time</code> cambia a ogni richiesta; lo calcola <code>backend/api.py</code>.</li>
+        <li><b>Stato</b>: il contatore di <code>/api/visits</code> vive sul server. Aprilo da due finestre: il numero è lo stesso.</li>
+        <li><b>Metodi</b>: <code>GET</code> chiede, <code>POST</code> manda dati o cambia qualcosa.</li>
+        <li><b>Codici</b>: <code>200</code> ok, <code>404</code> non esiste, <code>500</code> errore del server.</li>
+      </ul>
+    </section>
+
+    <section id="mente">
+      <h2>4. Come ragionare, rispetto a Python</h2>
+      <table>
+        <thead><tr><th></th><th>Script Python</th><th>Pagina web</th></tr></thead>
+        <tbody>
+          <tr><td>Ordine</td><td>dall'alto in basso, poi finisce</td><td>aspetta eventi (clic, risposte) e reagisce</td></tr>
+          <tr><td>Attese</td><td>la riga dopo aspetta la prima</td><td>asincrono: <code>await fetch()</code> non blocca la pagina</td></tr>
+          <tr><td>Stato</td><td>variabili in memoria</td><td>la pagina (DOM) e il server: due posti diversi</td></tr>
+          <tr><td>Chi esegue</td><td>il tuo computer</td><td>frontend nel browser di chi visita, backend sul server</td></tr>
+          <tr><td>Fiducia</td><td>il codice è tuo</td><td>il browser è dell'utente: il server controlla sempre ciò che riceve</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="struttura">
+      <h2>5. La struttura minima</h2>
+<pre>frontend/          ciò che arriva al browser
+  index.html       struttura
+  style.css        aspetto
+  app.js           comportamento e chiamate al backend
+backend/           ciò che resta sul server
+  server.py        file statici + smistamento di /api/
+  api.py           le risposte calcolate</pre>
+      <p>Un sito solo statico è la cartella <code>frontend/</code>: si pubblica così com'è (es. GitHub Pages). Il backend serve quando qualcosa va calcolato o salvato.</p>
+    </section>
+  </main>
+
+  <footer>Generato con Skeleton · kind=website</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* Theme: every value in one place. */
+:root {
+  --ink: #1f2328;
+  --muted: #6e7781;
+  --accent: #0969da;
+  --soft: #ddf4ff;
+  --line: #d0d7de;
+  --surface: #ffffff;
+  --code: #f6f8fa;
+  --radius: 8px;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 var(--font); color: var(--ink); background: var(--surface); }
+header, main, footer { max-width: 52rem; margin: 0 auto; padding: 0 1.2rem; }
+header { padding-top: 2.5rem; }
+h1 { font-size: 2.2rem; margin: 0 0 .4rem; }
+h2 { margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.lead { font-size: 1.15rem; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: 1rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--mono); font-size: .88em; background: var(--code); border-radius: 4px; }
+code { padding: .1em .3em; }
+pre { padding: 1rem; overflow-x: auto; }
+
+.journey { counter-reset: s; list-style: none; padding: 0; display: grid; gap: .5rem; }
+.journey li { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding: .6rem .9rem;
+              border: 1px solid var(--line); border-radius: var(--radius); }
+.note { color: var(--muted); font-size: .95rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.cards article { border: 1px solid var(--line); border-radius: var(--radius); padding: .2rem 1rem; }
+
+.demo { margin-top: 1.2rem; padding: 1rem; background: var(--soft); border-radius: var(--radius); }
+.demo.alt { background: #fff8c5; font-family: Georgia, serif; }
+.demo.alt button { border-radius: 0; background: var(--ink); }
+button { font: inherit; font-size: .9rem; padding: .4rem .8rem; margin: .2rem .3rem .2rem 0; border: 0;
+         border-radius: 999px; background: var(--accent); color: #fff; cursor: pointer; }
+input { font: inherit; font-size: .9rem; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 6px; }
+#exchange { background: var(--surface); min-height: 9rem; white-space: pre-wrap; }
+.facts li { margin: .3rem 0; }
+
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+footer { margin: 4rem auto 2rem; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 600px) { .journey li { grid-template-columns: 1fr; gap: .1rem; } }
