@@ -1,0 +1,19 @@
+[project]
+name = "__NAME__"
+version = "0.1.0"
+description = "__NAME__: data analysis (generated with Skeleton)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.1",
+    "pyarrow>=15",
+    "openpyxl>=3.1",
+    "matplotlib>=3.8",
+    "markdown>=3.5",
+    "psutil>=5.9",
+    "jupyter>=1.0",
+    "nbconvert>=7.0",
+]
+
+[tool.uv]
+package = false

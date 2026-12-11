@@ -1,0 +1,9 @@
+# environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+
+# re-created by the pipeline
+data/
+out/
