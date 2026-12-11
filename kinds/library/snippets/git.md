@@ -1,0 +1,6 @@
+- **`main` è sempre funzionante e rilasciabile.** Ogni cambiamento nasce su un ramo: `feat/<cosa>` per una funzione nuova, `fix/<cosa>` per una correzione.
+- **Merge su `main` con una pull request**, anche lavorando da soli: è il momento della revisione, e i test devono passare.
+- **Un commit per punto chiuso**, con messaggi di una riga in italiano: `[ADD]: …`, `[MOD]: …`, `[DEL]: …`. Presente, terza persona, maiuscola iniziale. Nessun corpo, nessun trailer.
+- **Versioni semantiche come tag** su `main`: `vMAJOR.MINOR.PATCH`. MAJOR se cambia l'interfaccia, MINOR per una funzione nuova, PATCH per una correzione.
+- **A ogni tag** si aggiornano `CHANGELOG.md`, la versione in `pyproject.toml` e in `__init__.py`, e una riga in §6.
+- **Mai su git:** dati, `runs/`, checkpoint, segreti (`.env`). Stanno nel `.gitignore`.

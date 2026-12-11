@@ -1,0 +1,15 @@
+# environment
+.venv/
+__pycache__/
+*.egg-info/
+.env
+
+# outputs that are re-created by a run
+runs/
+outputs/
+multirun/
+lightning_logs/
+*.ckpt
+
+# data stay out of git
+data/

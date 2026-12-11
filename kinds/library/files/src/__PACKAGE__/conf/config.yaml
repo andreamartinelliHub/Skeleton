@@ -1,0 +1,39 @@
+# Every value can be changed from the command line: python -m __PACKAGE__ data.kind=sine model.hidden=32
+mode: train              # train | tune
+seed: 0
+
+data:
+  source: synthetic      # synthetic, or a path to a .csv / .parquet file
+  column: value          # the column read from the file
+  kind: mix              # linear | sine | cosine | cube | mix (synthetic only)
+  length: 2000           # points in the synthetic series
+  noise: 0.05            # standard deviation of the added noise
+  window: 32             # past points the model sees
+  horizon: 1             # future points it predicts
+  batch_size: 64
+  val_fraction: 0.2      # last part of the series, kept for validation
+
+model:
+  name: mlp
+  hidden: 64
+  dropout: 0.0
+  lr: 1.0e-3
+
+trainer:
+  max_epochs: 10
+  accelerator: auto      # cpu | gpu | auto
+  log_dir: runs/lightning
+
+tune:
+  n_trials: 10
+  max_epochs: 5
+  timeout: null          # seconds, or null
+
+track:
+  log: runs/steps.jsonl  # time and space of every step
+
+hydra:
+  run:
+    dir: runs/hydra/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: runs/hydra/multirun/${now:%Y-%m-%d_%H-%M-%S}

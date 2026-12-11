@@ -1,0 +1,33 @@
+[project]
+name = "__NAME__"
+version = "0.1.0"
+description = "__NAME__: Python library (generated with Skeleton)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.2",
+    "lightning>=2.2",
+    "optuna>=3.6",
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=15",
+    "psutil>=5.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+__PACKAGE__ = "__PACKAGE__.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/__PACKAGE__"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
