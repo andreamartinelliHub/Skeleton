@@ -13,7 +13,7 @@ python3 skeleton kind=library name=dsipts3 gh=private
 Oppure installato una volta come comando, da usare ovunque:
 
 ```bash
-uv tool install --editable ~/personal/Skeleton
+uv tool install --editable ~/Projects/Skeleton
 ```
 
 ```bash
