@@ -1,10 +1,10 @@
-# Skeleton · consegna v0.3.0
+# Skeleton · consegna v0.3.1
 
 Un progetto per cominciare un nuovo progetto partendo da una struttura di default scelta in base al task. Crea il progetto da un blueprint con il codice e la documentazione già scritta per quel toy-example, il primo commit e, se richiesto, il repository su GitHub.
 
 | | |
 |---|---|
-| versione | v0.3.0; cosa cambia è in [DEV_ROADMAP §6](0_DEV_ROADMAP.md#6-storia) |
+| versione | v0.3.1; cosa cambia è in [DEV_ROADMAP §6](0_DEV_ROADMAP.md#6-storia) |
 | data | 2026-12-14 |
 | deliverable | il comando `skeleton`, tre blueprint (`library`, `analysis`, `website`) e il modello della documentazione |
 | autori | Andrea Martinelli |

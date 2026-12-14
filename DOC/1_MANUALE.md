@@ -161,4 +161,4 @@ Gli argomenti sono coppie `chiave=valore`, come gli override di Hydra.
 
 ## 10. Versione
 
-Versione **v0.3.0** del **2026-12-14**: il comando `skeleton` con tre blueprint, ognuno un progetto completo con la documentazione del suo toy-example. Cosa cambia rispetto alla v0.2.0 è nella [DEV_ROADMAP §6](0_DEV_ROADMAP.md#6-storia).
+Versione **v0.3.1** del **2026-12-14**: il comando `skeleton` con tre blueprint, ognuno un progetto completo con la documentazione del suo toy-example, e i test automatici di Skeleton. Cosa cambia da una versione all'altra è nella [DEV_ROADMAP §6](0_DEV_ROADMAP.md#6-storia).

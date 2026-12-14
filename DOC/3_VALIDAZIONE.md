@@ -2,7 +2,7 @@
 
 > **Per chi:** chi valuta · **Risponde a:** cosa è stato verificato, con che risultato, con quali limiti? · **Non contiene:** i prossimi passi (→ [DEV_ROADMAP §2](0_DEV_ROADMAP.md#2-prossimi-passi)), come si usa (→ [MANUALE](1_MANUALE.md))
 
-Prova di riferimento del 2026-12-14, sul codice di Skeleton 0.3.0: Linux, CPU a 16 core, 29 GB di RAM, senza GPU; Python 3.14 per Skeleton, 3.12 per i progetti; uv 0.13 con la cache già piena; progetti generati in una cartella temporanea.
+Prova di riferimento del 2026-12-14, sul codice di Skeleton 0.3.1: Linux, CPU a 16 core, 29 GB di RAM, senza GPU; Python 3.14 per Skeleton, 3.12 per i progetti; uv 0.13 con la cache già piena; progetti generati in una cartella temporanea.
 
 ## 1. Verifiche
 

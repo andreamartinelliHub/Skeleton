@@ -4,7 +4,7 @@
 
 ## 1. Stato
 
-Versione **v0.3.0** del **2026-12-14** ([§6](#6-storia)).
+Versione **v0.3.1** del **2026-12-14** ([§6](#6-storia)).
 
 | componente | stato | nota |
 |---|---|---|
@@ -17,7 +17,7 @@ Versione **v0.3.0** del **2026-12-14** ([§6](#6-storia)).
 | installazione come comando | fatto | `uv tool install --editable`; wheel verificato |
 | `gh=` | parziale | scritto, non verificato in automatico |
 | test automatici di Skeleton | fatto | `tests/`: 30 test veloci; `library`, `analysis` e wheel con `SKELETON_SLOW=1` ([VALIDAZIONE V11](3_VALIDAZIONE.md#v11)) |
-| tag di versione | fatto | `v0.2.0` e `v0.3.0`, con la release v0.3.0 su GitHub |
+| tag di versione | fatto | `v0.2.0`, `v0.3.0` e `v0.3.1`; release su GitHub dalla v0.3.0 |
 
 ## 2. Prossimi passi
 
@@ -143,7 +143,7 @@ P = problema (dati, dominio) · S = soluzione (codice, struttura, strumenti).
 
 | versione | data | cosa cambia | decisioni |
 |---|---|---|---|
-| in corso | 2026-12-14 | test automatici in `tests/`, con la sola libreria standard | P2 |
+| v0.3.1 | 2026-12-14 | test automatici in `tests/`, con la sola libreria standard; `~/Projects/DOC` si sostituisce invece di sovrascriverla. I progetti generati non cambiano | P2 |
 | v0.3.0 | 2026-12-14 | modello spostato in `template/DOC/`; ogni kind con la DOC completa del suo toy-example al posto degli snippet; token `__AUTHOR__`; `DOC/` documenta Skeleton; autore in `pyproject.toml`; copia del modello in `~/Projects/DOC`; ogni kind è il progetto che genera, con `README.md`, `README.html` ed `example.html`; `README.html` di Skeleton con il compositore del comando; senza `dest=` il progetto nasce accanto a Skeleton; regole della documentazione in `DOC/RATIONALE.md`, per macro argomenti; `pyproject.template.toml` nei kind | P3, S3, S8 |
 | v0.2.0 | 2026-12-11 | comando `skeleton`, tre blueprint con toy-example, DOC con le sezioni d'uso compilate dagli snippet, `.skeleton.json` | P1, P2, S1, S2, S4 |
 | v0.1.0 | 2025-05-08 | primo scheletro da copiare a mano: `main.py` in `src/`, uv, un notebook | — |
