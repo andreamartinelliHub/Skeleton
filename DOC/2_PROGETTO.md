@@ -18,12 +18,12 @@
 
 | # | requisito | criterio di accettazione | verifica |
 |---|---|---|---|
-| R1 | un comando crea il progetto completo | cartella, codice, `DOC/`, `.skeleton.json`, un commit su `main`; meno di 1 s | [V1](3_VALIDAZIONE.md#v1) |
-| R2 | la documentazione generata descrive il toy-example | i 6 documenti principali vengono dal kind; zero token, righe `> Guida` e segnaposto `<…>` residui | [V2](3_VALIDAZIONE.md#v2) |
-| R3 | ogni toy-example funziona subito dopo la generazione | test e avvio rapido senza modifiche, in pochi minuti dopo l'installazione | [V3](3_VALIDAZIONE.md#v3), [V4](3_VALIDAZIONE.md#v4), [V5](3_VALIDAZIONE.md#v5) |
+| R1 | un comando crea il progetto completo | cartella, codice, `DOC/`, `.skeleton.json`, un commit su `main`; meno di 1 s | [V1](3_VALIDAZIONE.md#v1), [V11](3_VALIDAZIONE.md#v11) |
+| R2 | la documentazione generata descrive il toy-example | i 6 documenti principali vengono dal kind; zero token, righe `> Guida` e segnaposto `<…>` residui | [V2](3_VALIDAZIONE.md#v2), [V11](3_VALIDAZIONE.md#v11) |
+| R3 | ogni toy-example funziona subito dopo la generazione | test e avvio rapido senza modifiche, in pochi minuti dopo l'installazione | [V3](3_VALIDAZIONE.md#v3), [V4](3_VALIDAZIONE.md#v4), [V5](3_VALIDAZIONE.md#v5), [V11](3_VALIDAZIONE.md#v11) |
 | R4 | ogni step registra tempo e spazio | il comando stampa il tempo di ogni step; ogni toy-example scrive il suo log | [V1](3_VALIDAZIONE.md#v1), [V3](3_VALIDAZIONE.md#v3)–[V5](3_VALIDAZIONE.md#v5) |
-| R5 | gli errori si fermano prima di scrivere | argomenti sbagliati o cartella esistente: un messaggio e nulla su disco; `dry=true` non scrive | [V6](3_VALIDAZIONE.md#v6) |
-| R6 | funziona anche installato come comando | il wheel contiene modello e blueprint e genera lo stesso progetto | [V7](3_VALIDAZIONE.md#v7) |
+| R5 | gli errori si fermano prima di scrivere | argomenti sbagliati o cartella esistente: un messaggio e nulla su disco; `dry=true` non scrive | [V6](3_VALIDAZIONE.md#v6), [V11](3_VALIDAZIONE.md#v11) |
+| R6 | funziona anche installato come comando | il wheel contiene modello e blueprint e genera lo stesso progetto | [V7](3_VALIDAZIONE.md#v7), [V11](3_VALIDAZIONE.md#v11) |
 | R7 | nessun segreto nel repository o nei progetti | nessun token, password o chiave nei file e nella storia; `.env` ignorato in ogni kind | [V8](3_VALIDAZIONE.md#v8) |
 | R8 | `gh=` crea il repository nell'account di chi lo usa | repository creato con la visibilità scelta, `origin` impostato, push fatto | [V9](3_VALIDAZIONE.md#v9) |
 
@@ -69,6 +69,7 @@ Tempo dal terminale della prova di riferimento ([VALIDAZIONE §3](3_VALIDAZIONE.
 | `kinds/<kind>/README.md`, `README.html` | l'ingresso del progetto, in markdown e da leggere nel browser |
 | `kinds/<kind>/example.html` | il toy-example spiegato, con i risultati di un'esecuzione vera |
 | `template/DOC/` | il modello della documentazione: struttura, guida, segnaposto |
+| `tests/` | i test automatici: comando, generazione, regole della documentazione, toy-example |
 | `template/DOC/RATIONALE.md` | le regole con cui è scritta ogni documentazione, per macro argomenti |
 | `pyproject.toml` | versione, autore, comando `skeleton`; mette `template/` e `kinds/` nel wheel |
 

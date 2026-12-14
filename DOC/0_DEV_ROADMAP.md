@@ -16,18 +16,16 @@ Versione **v0.3.0** del **2026-12-14** ([§6](#6-storia)).
 | modello della documentazione | fatto | `template/DOC/`, anche in `~/Projects/DOC` per i progetti non generati |
 | installazione come comando | fatto | `uv tool install --editable`; wheel verificato |
 | `gh=` | parziale | scritto, non verificato in automatico |
-| test automatici di Skeleton | da fare | oggi le verifiche sono a mano ([VALIDAZIONE](3_VALIDAZIONE.md)) |
+| test automatici di Skeleton | fatto | `tests/`: 30 test veloci; `library`, `analysis` e wheel con `SKELETON_SLOW=1` ([VALIDAZIONE V11](3_VALIDAZIONE.md#v11)) |
 | tag di versione | fatto | `v0.2.0` e `v0.3.0`, con la release v0.3.0 su GitHub |
 
 ## 2. Prossimi passi
 
 | priorità | cosa | perché | dipende da | decisione |
 |---|---|---|---|---|
-| 1 | test di Skeleton: genera ogni kind in una cartella temporanea, controlla token e segnaposto, avvia `website` e i test di `library` | le verifiche di oggi si ripetono a mano a ogni modifica | — | [P2](#p2) |
-| 2 | se uno step fallisce, cancellare la cartella creata | oggi un errore di git o di `gh` lascia una cartella a metà, e il rilancio dice `already exists` | — | [S1](#s1) |
-| 3 | con `gh=public`, avvisare se `user.email` non è un indirizzo noreply | l'email di lavoro finirebbe nella storia pubblica | — | — |
-| 4 | un controllo che i titoli delle DOC dei kind seguano il modello | se il modello cambia, le DOC dei kind restano indietro senza avvisare | 1 | [S3](#s3) |
-| 5 | da decidere: aggiornare un progetto già generato a partire dal commit in `.skeleton.json` | oggi le novità dei blueprint non arrivano ai progetti esistenti | — | [S4](#s4) |
+| 1 | se uno step fallisce, cancellare la cartella creata | oggi un errore di git o di `gh` lascia una cartella a metà, e il rilancio dice `already exists` | — | [S1](#s1) |
+| 2 | con `gh=public`, avvisare se `user.email` non è un indirizzo noreply | l'email di lavoro finirebbe nella storia pubblica | — | — |
+| 3 | da decidere: aggiornare un progetto già generato a partire dal commit in `.skeleton.json` | oggi le novità dei blueprint non arrivano ai progetti esistenti | — | [S4](#s4) |
 
 ## 3. Decisioni di fondo
 
@@ -110,7 +108,7 @@ P = problema (dati, dominio) · S = soluzione (codice, struttura, strumenti).
 | estensioni dei file nei kind | un file con un'estensione non in `TEXT_SUFFIXES` o `TEXT_NAMES` (es. `.sh`, `.svg`) si copia senza sostituire i token | `grep -rIl '__[A-Z_]*__'` nel progetto generato trova qualcosa | aggiungere l'estensione in `generate.py` |
 | `str.replace` dei token | sostituisce ogni occorrenza, anche dove non voluta | un nome di progetto comparso in un punto sbagliato | non usare i token come esempio nei testi dei kind |
 | numeri nelle DOC dei kind | invecchiano se cambiano il codice del toy-example o le dipendenze | il toy-example dà risultati diversi da quelli della sua VALIDAZIONE | rifare V3–V5 e aggiornare le DOC dei kind a ogni rilascio |
-| struttura delle DOC | se cambia il modello, le DOC dei kind, questa `DOC/` e `~/Projects/DOC` restano indietro | `diff <(grep '^## ' template/DOC/1_MANUALE.md) <(grep '^## ' kinds/library/DOC/1_MANUALE.md)` non è vuoto | aggiornarle insieme al modello |
+| struttura delle DOC | se cambia il modello, le DOC dei kind, questa `DOC/` e `~/Projects/DOC` restano indietro | `test_docs` fallisce: file o sezioni diversi dal modello | aggiornarle insieme al modello |
 | dipendenze dei kind | solo `>=`, nessun `uv.lock` nei kind: una versione nuova di torch, Lightning o pandas può rompere un toy-example | test o avvio rapido falliscono su un progetto appena generato | rigenerare e provare a ogni rilascio; valutare limiti superiori |
 | `track.py` duplicato | `library` e `analysis` ne hanno due copie identiche | `diff kinds/library/src/__PACKAGE__/track.py kinds/analysis/src/track.py` non è vuoto | correggere entrambe |
 | errore a metà generazione | git senza identità o `gh` che fallisce lasciano la cartella; il rilancio dice `already exists` | `command failed:` | cancellare la cartella; pulizia automatica in [§2](#2-prossimi-passi) |
@@ -128,9 +126,9 @@ P = problema (dati, dominio) · S = soluzione (codice, struttura, strumenti).
    python3 skeleton kind=<kind> name=prova dest=/tmp
    ```
    Poi i comandi del `DOC/1_MANUALE.md §4` del progetto generato. Il terminale stampa il tempo di ogni step.
-4. **Verifica:** le verifiche di [VALIDAZIONE](3_VALIDAZIONE.md): nessun token o segnaposto residuo, toy-example che gira, numeri della DOC del kind ancora veri.
+4. **Verifica:** `python3 -m unittest discover -s tests`; prima di un rilascio anche con `SKELETON_SLOW=1`. Poi a mano ciò che i test non coprono: `gh=`, le pagine nel browser, i numeri della DOC dei kind ([VALIDAZIONE](3_VALIDAZIONE.md)).
 5. **Commit e push:** secondo la strategia git qui sotto.
-6. **Rilascio:** versione in `pyproject.toml` e `skeleton/__init__.py`, tag `vX.Y.Z`, una riga in §6, [MANUALE §10](1_MANUALE.md#10-versione); se è cambiato il modello, `cp -rT template/DOC ~/Projects/DOC`.
+6. **Rilascio:** versione in `pyproject.toml` e `skeleton/__init__.py`, tag `vX.Y.Z`, una riga in §6, [MANUALE §10](1_MANUALE.md#10-versione); se è cambiato il modello, `rm -rf ~/Projects/DOC && cp -r template/DOC ~/Projects/DOC`.
 
 ### Strategia git
 
@@ -145,6 +143,7 @@ P = problema (dati, dominio) · S = soluzione (codice, struttura, strumenti).
 
 | versione | data | cosa cambia | decisioni |
 |---|---|---|---|
+| in corso | 2026-12-14 | test automatici in `tests/`, con la sola libreria standard | P2 |
 | v0.3.0 | 2026-12-14 | modello spostato in `template/DOC/`; ogni kind con la DOC completa del suo toy-example al posto degli snippet; token `__AUTHOR__`; `DOC/` documenta Skeleton; autore in `pyproject.toml`; copia del modello in `~/Projects/DOC`; ogni kind è il progetto che genera, con `README.md`, `README.html` ed `example.html`; `README.html` di Skeleton con il compositore del comando; senza `dest=` il progetto nasce accanto a Skeleton; regole della documentazione in `DOC/RATIONALE.md`, per macro argomenti; `pyproject.template.toml` nei kind | P3, S3, S8 |
 | v0.2.0 | 2026-12-11 | comando `skeleton`, tre blueprint con toy-example, DOC con le sezioni d'uso compilate dagli snippet, `.skeleton.json` | P1, P2, S1, S2, S4 |
 | v0.1.0 | 2025-05-08 | primo scheletro da copiare a mano: `main.py` in `src/`, uv, un notebook | — |

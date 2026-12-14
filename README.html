@@ -86,7 +86,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 16px 24px 40px; color: var(-
 </style>
 </head>
 <body>
-<header><a class="name" href="#">Skeleton <span>v0.3.0</span></a><nav><a href="#uso">Uso</a><a href="#comando">Componi il comando</a><a href="#tipi">I tipi</a><a href="#struttura">Struttura</a><a href="#documentazione">Documentazione</a></nav></header>
+<header><a class="name" href="#">Skeleton <span>v0.3.0</span></a><nav><a href="#uso">Uso</a><a href="#comando">Componi il comando</a><a href="#tipi">I tipi</a><a href="#struttura">Struttura</a><a href="#test">Test</a><a href="#documentazione">Documentazione</a></nav></header>
 <main>
 <h1>Skeleton</h1>
 <p class="lead">Un comando per cominciare al meglio un nuovo progetto, partendo da una struttura di default scelta in base al task. Crea la cartella, il codice di partenza già funzionante, la documentazione in <code>DOC/</code> e il primo commit. Se richiesto, crea anche il repository su GitHub.</p>
@@ -156,9 +156,16 @@ footer { max-width: 860px; margin: 0 auto; padding: 16px 24px 40px; color: var(-
 │   ├── <a href="skeleton/cli.py">cli.py</a>               <span>gli argomenti chiave=valore</span>
 │   └── <a href="skeleton/generate.py">generate.py</a>          <span>copia il kind, completa DOC/, scrive .skeleton.json, fa il commit</span>
 ├── <a href="template/DOC/README.md">template/DOC/</a>            <span>come deve essere strutturata una documentazione per essere efficace</span>
+├── <a href="tests/">tests/</a>                   <span>i test di Skeleton</span>
 └── <a href="pyproject.toml">pyproject.toml</a>           <span>versione e comando skeleton</span></pre>
 <p><b>Aggiungere un tipo:</b> una cartella <code>kinds/&lt;nuovo&gt;/</code> con un progetto che funziona, il suo <code>README.md</code> e la sua <code>DOC/</code>, scritta seguendo <code>template/DOC/</code>. Ciò che il <code>.gitignore</code> del kind esclude non viene copiato. Un file del modello che manca nella <code>DOC/</code> del kind arriva da <code>template/DOC/</code>. Nel kind il <code>pyproject.toml</code> si chiama <code>pyproject.template.toml</code>, così un IDE come PyCharm non lo scambia per un progetto; il comando lo copia con il nome giusto.</p>
 <p><b>Sottocategorie: per ora no.</b> Un nuovo kind nasce quando il cuore del progetto è diverso, non per una variante: se due librerie divergono davvero, si aggiunge <code>library-minimal</code>.</p>
+</section>
+
+<section id="test"><h2>Test</h2>
+<p>Dalla cartella di Skeleton, solo con Python:</p>
+<div class="code"><pre>python3 -m unittest discover -s tests</pre><button class="copy" type="button">Copia</button></div>
+<p>30 test in meno di un secondo: argomenti, generazione dei tre kind, regole della documentazione e dei link, il server di <code>website</code>. Con <code>SKELETON_SLOW=1</code> davanti al comando girano anche i toy-example di <code>library</code> e <code>analysis</code> e il wheel: servono uv e alcuni minuti.</p>
 </section>
 
 <section id="documentazione"><h2>Documentazione</h2>

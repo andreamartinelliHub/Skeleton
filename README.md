@@ -65,12 +65,23 @@ Skeleton/
 │   ├── cli.py               gli argomenti chiave=valore
 │   └── generate.py          copia il kind, completa DOC/, scrive .skeleton.json, fa il commit
 ├── template/DOC/            come deve essere strutturata una documentazione per essere efficace
+├── tests/                   i test di Skeleton
 └── pyproject.toml           versione e comando skeleton
 ```
 
 **Aggiungere un tipo:** una cartella `kinds/<nuovo>/` con un progetto che funziona, il suo `README.md` e la sua `DOC/`, scritta seguendo `template/DOC/`. Ciò che il `.gitignore` del kind esclude non viene copiato. Un file del modello che manca nella `DOC/` del kind arriva da `template/DOC/`. Nel kind il `pyproject.toml` si chiama `pyproject.template.toml`, così un IDE come PyCharm non lo scambia per un progetto; il comando lo copia con il nome giusto.
 
 **Sottocategorie: per ora no.** Un nuovo kind nasce quando il cuore del progetto è diverso, non per una variante: se due librerie divergono davvero, si aggiunge `library-minimal`.
+
+## Test
+
+Dalla cartella di Skeleton, solo con Python:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+30 test in meno di un secondo: argomenti, generazione dei tre kind, regole della documentazione e dei link, il server di `website`. Con `SKELETON_SLOW=1` davanti al comando girano anche i toy-example di `library` e `analysis` e il wheel: servono uv e alcuni minuti.
 
 ## Documentazione
 

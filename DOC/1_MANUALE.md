@@ -154,7 +154,8 @@ Gli argomenti sono coppie `chiave=valore`, come gli override di Hydra.
 
 - **Aggiornare Skeleton:** `git -C ~/Projects/Skeleton pull`. Con l'installazione `--editable` vale subito.
 - **Progetti già creati:** non cambiano. `.skeleton.json` dice da quale commit sono nati; per vedere cosa è cambiato da allora in un blueprint: `git -C ~/Projects/Skeleton diff <commit> -- kinds/<kind>`.
-- **Aggiornare `~/Projects/DOC`:** `cp -rT ~/Projects/Skeleton/template/DOC ~/Projects/DOC`, dopo ogni modifica al modello.
+- **Aggiornare `~/Projects/DOC`:** dopo ogni modifica al modello, sostituire la copia: `rm -rf ~/Projects/DOC && cp -r ~/Projects/Skeleton/template/DOC ~/Projects/DOC`. Così sparisce anche un file tolto dal modello.
+- **Controllare che Skeleton funzioni:** `python3 -m unittest discover -s tests` dalla cartella di Skeleton, in meno di un secondo. Con `SKELETON_SLOW=1` davanti anche i toy-example di `library` e `analysis` e il wheel, in alcuni minuti.
 - **Controllare tempo e spazio:** il terminale stampa ogni step; i toy-example hanno ciascuno il proprio log.
 - **Chi contattare:** Andrea Martinelli.
 

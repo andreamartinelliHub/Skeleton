@@ -18,6 +18,7 @@ Prova di riferimento del 2026-12-14, sul codice di Skeleton 0.3.0: Linux, CPU a 
 | <a id="v8"></a>V8 | nessun segreto | R7 | ricerca di token, password e chiavi nei file tracciati e in tutta la storia git | superata |
 | <a id="v9"></a>V9 | `gh=` crea il repository | R8 | — | non verificata: creerebbe un repository vero |
 | <a id="v10"></a>V10 | pagine HTML: `README.html` di Skeleton e di ogni kind, `example.html` di ogni kind | — | aperte nel browser a 1280 px e a 375 px; compositore del comando, grafici, richieste del sito | superata |
+| <a id="v11"></a>V11 | test automatici | R1–R3, R5, R6 | `python3 -m unittest discover -s tests`; con `SKELETON_SLOW=1` anche `library`, `analysis` e il wheel | superata |
 
 ## 2. Risultati
 
@@ -69,6 +70,14 @@ Prova di riferimento del 2026-12-14, sul codice di Skeleton 0.3.0: Linux, CPU a 
 - **Dati degli `example.html`:** un'esecuzione dei toy-example dello stesso giorno. Le MSE della rete e della persistenza coincidono con quelle stampate da `library` (0,0029–0,0098 la rete, 0,0056–0,0060 la persistenza); pesi e tempi dei formati sono la cache di misure di `analysis`; risposte e righe di log vengono da `website` avviato e interrogato con `curl`.
 - **Si rigenera con:** i comandi di V3–V5; poi i numeri vanno riportati nella pagina.
 
+### V11 · Test automatici
+- **Risultato:** 30 test in 0,3 s, solo con la libreria standard. Ripetono V1, V2, V5, V6 e parte di V7: argomenti sbagliati, generazione dei tre kind (file, nomi, `DOC/` completa, nessun token o impalcatura residua, `.skeleton.json`, primo commit), regole di copia (`.gitignore`, `pyproject.template.toml`), `dest` di default, il server di `website` con risposte 200 e 404 e il suo log.
+- **Regole della documentazione:** ogni `DOC/` ha i file e le sezioni del modello e lo stesso `RATIONALE.md`; il README di `DOC/` non rimanda fuori; nessun link rotto nei `.md` (ancore comprese) e negli `.html`; README ed `example.html` dei kind non si rimandano a vicenda; nessun `pyproject.toml` nei kind.
+- **I test sanno fallire:** un `pyproject.toml` messo in un kind e un link rotto nel modello fanno fallire i due test giusti.
+- **Lenti (`SKELETON_SLOW=1`):** 3 test in 68 s con la cache di uv già piena: `library` (`uv sync`, i suoi test, l'allenamento con il verdetto contro la persistenza), `analysis` (`uv sync` e la pipeline fino al report), il wheel (contenuto e un progetto generato con `uvx`).
+- **Non coprono:** `gh=` (V9), le pagine nel browser (V10), i numeri scritti nelle DOC dei kind.
+- **Si rigenera con:** `python3 -m unittest discover -s tests`, poi `SKELETON_SLOW=1 python3 -m unittest discover -s tests -k Slow`
+
 ## 3. Prestazioni
 
 - **Generazione:** 0,01–0,02 s per progetto; 16 MB di RAM per l'intero comando.
@@ -83,10 +92,10 @@ Prova di riferimento del 2026-12-14, sul codice di Skeleton 0.3.0: Linux, CPU a 
 | un errore di git o di `gh` lascia la cartella a metà | medio | per ora a mano ([MANUALE §8](1_MANUALE.md#8-problemi-frequenti)); una pulizia automatica è in [DEV_ROADMAP §2](0_DEV_ROADMAP.md#2-prossimi-passi) |
 | provato solo su Linux, senza GPU, con la cache di uv già piena | medio | la prima installazione di `library` scarica alcuni GB: il tempo vero dipende dalla rete |
 | i numeri nelle DOC dei kind invecchiano se cambiano il codice o le dipendenze | medio | rifare V3–V5 a ogni rilascio e aggiornare le DOC dei kind |
-| nessun test automatico di Skeleton: queste verifiche sono a mano | medio | [DEV_ROADMAP §2](0_DEV_ROADMAP.md#2-prossimi-passi) |
+| i test non coprono `gh=` e le pagine nel browser | basso | V9 e V10 a mano prima di un rilascio |
 
 ## 5. Conclusioni
 
 - Skeleton genera i tre blueprint in centesimi di secondo, con codice, documentazione completa del toy-example e primo commit; i tre toy-example funzionano subito.
 - Si può usare ora per progetti in locale e con `gh=private`, sapendo che `gh=` non è stato provato in questa prova.
-- Prima del prossimo rilascio servono la versione nuova e il tag ([DEV_ROADMAP §2](0_DEV_ROADMAP.md#2-prossimi-passi)).
+- Le verifiche V1, V2, V5, V6 e il wheel si ripetono con i test automatici ([V11](#v11)); `gh=` e le pagine nel browser restano a mano.
