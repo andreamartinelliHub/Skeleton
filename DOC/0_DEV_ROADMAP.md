@@ -17,18 +17,17 @@ Versione **v0.3.0** del **2026-12-14** ([§6](#6-storia)).
 | installazione come comando | fatto | `uv tool install --editable`; wheel verificato |
 | `gh=` | parziale | scritto, non verificato in automatico |
 | test automatici di Skeleton | da fare | oggi le verifiche sono a mano ([VALIDAZIONE](3_VALIDAZIONE.md)) |
-| tag di versione | parziale | `v0.3.0`; manca `v0.2.0` |
+| tag di versione | fatto | `v0.2.0` e `v0.3.0`, con la release v0.3.0 su GitHub |
 
 ## 2. Prossimi passi
 
 | priorità | cosa | perché | dipende da | decisione |
 |---|---|---|---|---|
-| 1 | tag `v0.2.0` sul commit `e9cbef3` | i progetti nati prima della v0.3.0 registrano `0.2.0`: il tag permette di ritrovare quel blueprint | — | [S4](#s4) |
-| 2 | test di Skeleton: genera ogni kind in una cartella temporanea, controlla token e segnaposto, avvia `website` e i test di `library` | le verifiche di oggi si ripetono a mano a ogni modifica | — | [P2](#p2) |
-| 3 | se uno step fallisce, cancellare la cartella creata | oggi un errore di git o di `gh` lascia una cartella a metà, e il rilancio dice `already exists` | — | [S1](#s1) |
-| 4 | con `gh=public`, avvisare se `user.email` non è un indirizzo noreply | l'email di lavoro finirebbe nella storia pubblica | — | — |
-| 5 | un controllo che i titoli delle DOC dei kind seguano il modello | se il modello cambia, le DOC dei kind restano indietro senza avvisare | 2 | [S3](#s3) |
-| 6 | da decidere: aggiornare un progetto già generato a partire dal commit in `.skeleton.json` | oggi le novità dei blueprint non arrivano ai progetti esistenti | — | [S4](#s4) |
+| 1 | test di Skeleton: genera ogni kind in una cartella temporanea, controlla token e segnaposto, avvia `website` e i test di `library` | le verifiche di oggi si ripetono a mano a ogni modifica | — | [P2](#p2) |
+| 2 | se uno step fallisce, cancellare la cartella creata | oggi un errore di git o di `gh` lascia una cartella a metà, e il rilancio dice `already exists` | — | [S1](#s1) |
+| 3 | con `gh=public`, avvisare se `user.email` non è un indirizzo noreply | l'email di lavoro finirebbe nella storia pubblica | — | — |
+| 4 | un controllo che i titoli delle DOC dei kind seguano il modello | se il modello cambia, le DOC dei kind restano indietro senza avvisare | 1 | [S3](#s3) |
+| 5 | da decidere: aggiornare un progetto già generato a partire dal commit in `.skeleton.json` | oggi le novità dei blueprint non arrivano ai progetti esistenti | — | [S4](#s4) |
 
 ## 3. Decisioni di fondo
 
