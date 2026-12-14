@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__ · esempio</title>
+<style>
+:root { --bg: #f8f8f6; --fg: #1c1c1e; --muted: #64646a; --line: #e2e2de; --card: #fff; --accent: #1f6f52; --accent-fg: #fff;
+  --soft: #e6f0eb; --code: #f0f0ec; --bad: #b3261e; --good: #006c10;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141416; --fg: #ebebed; --muted: #9b9ba3; --line: #2c2c31; --card: #1b1b1f;
+  --accent: #6cc39b; --accent-fg: #0c1d15; --soft: #1c2d25; --code: #232328; --bad: #f2867e; --good: #53c556; } }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 12px 24px;
+  background: var(--bg); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header .name { font-weight: 700; color: var(--fg); text-decoration: none; white-space: nowrap; }
+header .name span { font-weight: 400; color: var(--muted); }
+header nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; }
+header nav a, header .other { color: var(--muted); text-decoration: none; font-size: .9rem; white-space: nowrap; }
+header nav a:hover, header nav a.on, header .other:hover { color: var(--accent); }
+header .other { margin-left: auto; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
+h2 { font-size: 1.35rem; margin: 0 0 10px; }
+h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+section { margin-top: 44px; }
+p, li { max-width: 72ch; }
+.lead { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+:not(pre) > code { background: var(--code); padding: .08em .35em; border-radius: 4px; font: .88em var(--mono); }
+.code { position: relative; margin: 8px 0 14px; }
+.code pre { margin: 0; background: var(--code); border-radius: 8px; padding: 10px 72px 10px 14px; font: .86rem/1.55 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.copy { position: absolute; right: 6px; top: 6px; font: 500 .75rem system-ui, sans-serif; color: var(--muted); background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+.copy:hover { color: var(--accent); border-color: var(--accent); }
+.copy.done { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); }
+pre.tree { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font: .84rem/1.65 var(--mono); overflow-x: auto; }
+pre.tree span { color: var(--muted); }
+pre.tree a { font-weight: 600; text-decoration: none; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; background: var(--code); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card h3 { margin: 0 0 4px; }
+.card h3.kind { font: 700 1rem var(--mono); color: var(--accent); }
+.card p { margin: 0 0 8px; font-size: .92rem; }
+.card .grow { flex: 1; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; align-items: center; }
+.note { border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 10px 10px 0; padding: 10px 16px; margin: 12px 0; }
+.note p { margin: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.seg button { font: inherit; font-size: .88rem; color: var(--fg); background: transparent; border: 0; border-right: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--code); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.seg.mono button { font-family: var(--mono); font-size: .84rem; }
+footer { max-width: 860px; margin: 0 auto; padding: 16px 24px 40px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .cards, .cards.two { grid-template-columns: 1fr; } header { padding: 10px 16px; gap: 12px; } header nav { display: none; }
+  main { padding: 24px 16px 56px; } footer { padding: 16px; } }
+@media print { header, .copy { display: none; } }
+
+.route { display: grid; grid-template-columns: 1fr auto 1.1fr auto 1.2fr; align-items: center; gap: 6px; margin: 12px 0 6px; }
+.node { background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: .84rem; transition: border-color .2s, background .2s, opacity .2s; }
+.node b { display: block; font: 600 .84rem var(--mono); } .node span { color: var(--muted); }
+.node.on { border-color: var(--accent); background: var(--soft); } .node.off { opacity: .45; }
+.branches { display: grid; gap: 8px; } .route .arrow { color: var(--muted); }
+.web { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; margin-top: 12px; }
+.reqs { display: flex; flex-direction: column; gap: 6px; }
+.req { text-align: left; font: .8rem var(--mono); color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.req:hover { border-color: var(--accent); } .req[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
+.req .m { display: inline-block; width: 3.4em; font-weight: 700; color: var(--accent); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.panel h4 { font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 12px 0 4px; }
+.panel p { margin: 0; }
+.panel pre { margin: 0; background: var(--code); border-radius: 8px; padding: 10px 12px; font: .78rem/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.ok { color: var(--good); font-weight: 700; } .ko { color: var(--bad); font-weight: 700; }
+.wait { height: 4px; background: var(--code); border-radius: 2px; overflow: hidden; margin-top: 8px; } .wait i { display: block; height: 100%; width: 0; background: var(--accent); }
+.counter { margin-top: 8px; font-size: .88rem; color: var(--muted); } .counter b { font-size: 1.3rem; color: var(--fg); margin-left: 6px; }
+@media (max-width: 720px) { .route { grid-template-columns: 1fr; } .route .arrow { transform: rotate(90deg); justify-self: center; }
+  .web { grid-template-columns: 1fr; } .reqs { flex-direction: row; flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<header><a class="name" href="#">__NAME__ <span>· esempio</span></a><nav><a href="#mestieri">Statico e dinamico</a><a href="#richieste">Le richieste</a><a href="#lezioni">Cosa insegna</a><a href="#codice">Il codice</a></nav></header>
+<main>
+<h1>Cosa succede quando apri un sito?</h1>
+<p class="lead">Il toy-example di questo sito è un sito che spiega i siti. Qui sotto ogni richiesta è quella vera: risposte e righe di log sono state registrate dal server.</p>
+<div class="code"><pre>python3 backend/server.py</pre><button class="copy" type="button">Copia</button></div>
+
+<section id="mestieri"><h2>1. I due mestieri del server</h2>
+<div class="cards two">
+<div class="card"><h3>Statico</h3><p>Manda un file di <code>frontend/</code> così com'è: lo stesso per tutti. HTML, CSS e JavaScript arrivano al browser e lì diventano la pagina.</p></div>
+<div class="card"><h3>Dinamico</h3><p>Per gli indirizzi <code>/api/…</code> calcola la risposta in quel momento, in <code>backend/api.py</code>, e la manda come JSON. Lì vive anche lo stato condiviso, il contatore.</p></div>
+</div>
+</section>
+
+<section id="richieste"><h2>2. Una richiesta, passo per passo</h2>
+<p>Scegli una richiesta e segui la strada che fa.</p>
+<div class="route" aria-hidden="true">
+<div class="node" id="n-browser"><b>browser</b><span>chiede un indirizzo</span></div><div class="arrow">→</div>
+<div class="node" id="n-server"><b>backend/server.py</b><span>guarda il percorso</span></div><div class="arrow">→</div>
+<div class="branches"><div class="node" id="n-static"><b>frontend/</b><span>statico: un file così com'è</span></div><div class="node" id="n-api"><b>backend/api.py</b><span>dinamico: JSON calcolato ora</span></div></div>
+</div>
+<div class="web"><div class="reqs" id="reqs" role="group" aria-label="richieste"></div><div class="panel" id="panel" aria-live="polite"></div></div>
+</section>
+
+<section id="lezioni"><h2>3. Cosa insegna</h2>
+<ul>
+<li><b>Ogni risposta ha un codice:</b> 200 se va bene, 404 se l'indirizzo non esiste, sia per i file sia per l'API.</li>
+<li><b>Lo stato sta sul server:</b> il contatore sale per tutti i browser e si azzera solo riavviando il server.</li>
+<li><b>I tempi:</b> un file o una risposta dell'API costano meno di 5 ms; una query pesante si fa aspettare, e la pagina deve restare usabile intanto.</li>
+</ul>
+</section>
+
+<section id="codice"><h2>4. Dove guardare nel codice</h2>
+<div class="tablewrap"><table><thead><tr><th>file</th><th>cosa fa</th></tr></thead><tbody>
+<tr><td><a href="backend/server.py"><code>backend/server.py</code></a></td><td><code>/api/…</code> va ad <code>api.py</code>, il resto è un file di <code>frontend/</code>; registra ogni richiesta</td></tr>
+<tr><td><a href="backend/api.py"><code>backend/api.py</code></a></td><td>le risposte dinamiche e il contatore; una riga in <code>ROUTES</code> per indirizzo</td></tr>
+<tr><td><a href="frontend/index.html"><code>frontend/index.html</code></a>, <a href="frontend/style.css"><code>style.css</code></a>, <a href="frontend/app.js"><code>app.js</code></a></td><td>struttura, aspetto e comportamento della pagina</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<footer>Dati di un'esecuzione vera del 2026-12-14, su CPU. Quando il toy-example lascia il posto al lavoro vero, questa pagina si riscrive o si toglie, come la <code>DOC/</code>.</footer>
+<script type="application/json" id="data">[{"m":"GET","p":"/","r":"static","st":200,"why":"La prima richiesta: il browser chiede la pagina. È statica, lo stesso file per tutti.","req":"GET / HTTP/1.1\nHost: localhost:8000","who":"server.py vede un percorso fuori da /api/ e manda frontend/index.html così com'è.","res":"HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:08 GMT\nContent-type: text/html\nContent-Length: 5605\nLast-Modified: Mon, 14 Dec 2026 13:41:08 GMT\n\n<!doctype html>\n<html lang=\"it\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n… (5.605 byte in tutto)","log":"14:41:08  GET  /                            200      2.3 ms  5605 B"},{"m":"GET","p":"/style.css","r":"static","st":200,"why":"Letta la pagina, il browser chiede da solo i file che nomina: lo stile e lo script.","req":"GET /style.css HTTP/1.1\nHost: localhost:8000","who":"server.py manda frontend/style.css così com'è.","res":"HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:08 GMT\nContent-type: text/css\nContent-Length: 2591\nLast-Modified: Mon, 14 Dec 2026 13:41:08 GMT\n\n/* Theme: every value in one place. */\n:root {\n  --ink: #1f2328;\n  --muted: #6e7781;\n  --accent: #0969da;\n… (2.591 byte in tutto)","log":"14:41:08  GET  /style.css                   200      0.3 ms  2591 B"},{"m":"GET","p":"/api/time","r":"api","st":200,"why":"Qualcosa che sa solo il server: la sua ora e il fuso orario, calcolati a ogni richiesta.","req":"GET /api/time HTTP/1.1\nHost: localhost:8000","who":"server.py passa /api/time ad api.now(), che calcola la risposta in JSON.","res":"HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:08 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 63\nX-Handled-By: backend/api.py\n\n{\"server_time\": \"2026-12-14T14:41:08+01:00\", \"timezone\": \"CET\"}","log":"14:41:08  GET  /api/time                    200      0.2 ms  63 B"},{"m":"POST","p":"/api/echo","r":"api","st":200,"why":"Il browser manda dei dati, il server li legge e risponde.","req":"POST /api/echo HTTP/1.1\nHost: localhost:8000\nContent-Type: application/json\n\n{\"text\": \"ciao server\"}","who":"server.py legge il corpo JSON e lo passa ad api.echo().","res":"HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:08 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 73\nX-Handled-By: backend/api.py\n\n{\"you_sent\": \"ciao server\", \"characters\": 11, \"uppercase\": \"CIAO SERVER\"}","log":"14:41:08  POST /api/echo                    200      0.3 ms  73 B"},{"m":"GET","p":"/api/visits","r":"api","st":200,"v":0,"why":"Legge un contatore che vive sul server.","req":"GET /api/visits HTTP/1.1\nHost: localhost:8000","who":"api.visits() con GET: legge STATE[\"visits\"], senza cambiarlo.","res":"HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:08 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 13\nX-Handled-By: backend/api.py\n\n{\"visits\": 0}","log":"14:41:08  GET  /api/visits                  200      0.1 ms  13 B"},{"m":"POST","p":"/api/visits","r":"api","st":200,"v":1,"why":"Aumenta il contatore. Lo stato vive sul server: ogni browser vede lo stesso numero.","req":"POST /api/visits HTTP/1.1\nHost: localhost:8000","who":"api.visits() con POST: aggiunge 1 a STATE[\"visits\"].","res":"HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:08 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 13\nX-Handled-By: backend/api.py\n\n{\"visits\": 1}","log":"14:41:08  POST /api/visits                  200      0.2 ms  13 B"},{"m":"POST","p":"/api/visits","x":"(di nuovo)","r":"api","st":200,"v":2,"why":"Il numero sale per tutti, non solo per questo browser. Si azzera solo riavviando il server.","req":"POST /api/visits HTTP/1.1\nHost: localhost:8000","who":"api.visits() con POST: aggiunge 1 a STATE[\"visits\"].","res":"HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:08 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 13\nX-Handled-By: backend/api.py\n\n{\"visits\": 2}","log":"14:41:08  POST /api/visits                  200      0.1 ms  13 B"},{"m":"GET","p":"/api/slow?ms=800","r":"api","st":200,"wait":800,"why":"Una risposta che si fa aspettare, come una query pesante. Intanto la pagina resta usabile.","req":"GET /api/slow?ms=800 HTTP/1.1\nHost: localhost:8000","who":"api.slow() aspetta 800 ms prima di rispondere (al massimo 5.000).","res":"HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:09 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 18\nX-Handled-By: backend/api.py\n\n{\"waited_ms\": 800}","log":"14:41:09  GET  /api/slow?ms=800             200    800.6 ms  18 B"},{"m":"GET","p":"/api/nope","r":"api","st":404,"why":"Un indirizzo dell'API che non esiste: il codice 404, in JSON.","req":"GET /api/nope HTTP/1.1\nHost: localhost:8000","who":"Nessuna voce in ROUTES: risponde api.missing().","res":"HTTP/1.0 404 Not Found\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:09 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 40\nX-Handled-By: backend/api.py\n\n{\"error\": \"this address does not exist\"}","log":"14:41:09  GET  /api/nope                    404      0.2 ms  40 B"},{"m":"GET","p":"/nope.html","r":"static","st":404,"why":"Un file che non esiste: 404 anche dalla parte statica, con la pagina d'errore di Python.","req":"GET /nope.html HTTP/1.1\nHost: localhost:8000","who":"server.py cerca frontend/nope.html e non lo trova.","res":"HTTP/1.0 404 File not found\nServer: SimpleHTTP/0.6 Python/3.14.4\nDate: Mon, 14 Dec 2026 13:41:09 GMT\nConnection: close\nContent-Type: text/html;charset=utf-8\nContent-Length: 460\n\n<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n… (460 byte in tutto)","log":"14:41:09  GET  /nope.html                   404      0.2 ms  460 B"}]</script>
+<script>
+"use strict";
+
+document.addEventListener("click", async e => {             // pulsanti Copia
+  const b = e.target.closest(".copy"); if (!b) return;
+  const text = b.parentElement.querySelector("pre").innerText.trim();
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch {
+    const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove();
+  }
+  b.textContent = ok ? "Copiato" : "Non copiato"; b.classList.toggle("done", ok);
+  setTimeout(() => { b.textContent = "Copia"; b.classList.remove("done"); }, 1400);
+});
+(() => {                                                     // la voce del menu della sezione che stai leggendo
+  const links = [...document.querySelectorAll("header nav a[href^='#']")];
+  const spy = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-80px 0px -60% 0px" });
+  links.forEach(a => { const s = document.getElementById(a.getAttribute("href").slice(1)); if (s) spy.observe(s); });
+})();
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const R = JSON.parse($("#data").textContent);
+let waiting = null;
+function show(r, btn) {
+  $$("#reqs .req").forEach(b => b.setAttribute("aria-pressed", b === btn));
+  $("#n-browser").className = "node on"; $("#n-server").className = "node on";
+  $("#n-static").className = "node " + (r.r === "static" ? "on" : "off"); $("#n-api").className = "node " + (r.r === "api" ? "on" : "off");
+  const parts = [], add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; parts.push(e); return e; };
+  add("p", r.why);
+  add("h4", "la richiesta"); add("pre", r.req);
+  add("h4", "chi risponde"); add("p", r.who);
+  const h = add("h4", "la risposta · "); h.append(Object.assign(document.createElement("span"), { className: r.st < 400 ? "ok" : "ko", textContent: r.st }));
+  const pre = add("pre", r.res);
+  add("h4", "la riga di log del server"); add("pre", r.log);
+  if (r.v != null) { const c = add("div", "contatore sul server:", "counter"); c.append(Object.assign(document.createElement("b"), { textContent: r.v })); }
+  $("#panel").replaceChildren(...parts);
+  clearTimeout(waiting);
+  if (r.wait) {                                               // la risposta lenta si fa aspettare davvero
+    pre.textContent = `in attesa… il server lavora per ${r.wait} ms`;
+    const bar = document.createElement("div"); bar.className = "wait"; const i = document.createElement("i"); bar.append(i); pre.after(bar);
+    i.animate([{ width: "0%" }, { width: "100%" }], { duration: r.wait, fill: "forwards" });
+    waiting = setTimeout(() => { pre.textContent = r.res; bar.remove(); }, r.wait);
+  }
+}
+R.forEach(r => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "req"; b.setAttribute("aria-pressed", "false");
+  b.append(Object.assign(document.createElement("span"), { className: "m", textContent: r.m }), r.p + (r.x ? " " + r.x : ""));
+  b.addEventListener("click", () => show(r, b)); $("#reqs").append(b);
+});
+show(R[0], $("#reqs .req"));
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeleton · README</title>
+<style>
+:root { --bg: #f8f8f6; --fg: #1c1c1e; --muted: #64646a; --line: #e2e2de; --card: #fff; --accent: #1f6f52; --accent-fg: #fff;
+  --soft: #e6f0eb; --code: #f0f0ec; --bad: #b3261e; --good: #006c10;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141416; --fg: #ebebed; --muted: #9b9ba3; --line: #2c2c31; --card: #1b1b1f;
+  --accent: #6cc39b; --accent-fg: #0c1d15; --soft: #1c2d25; --code: #232328; --bad: #f2867e; --good: #53c556; } }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 12px 24px;
+  background: var(--bg); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header .name { font-weight: 700; color: var(--fg); text-decoration: none; white-space: nowrap; }
+header .name span { font-weight: 400; color: var(--muted); }
+header nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; }
+header nav a, header .other { color: var(--muted); text-decoration: none; font-size: .9rem; white-space: nowrap; }
+header nav a:hover, header nav a.on, header .other:hover { color: var(--accent); }
+header .other { margin-left: auto; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
+h2 { font-size: 1.35rem; margin: 0 0 10px; }
+h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+section { margin-top: 44px; }
+p, li { max-width: 72ch; }
+.lead { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+:not(pre) > code { background: var(--code); padding: .08em .35em; border-radius: 4px; font: .88em var(--mono); }
+.code { position: relative; margin: 8px 0 14px; }
+.code pre { margin: 0; background: var(--code); border-radius: 8px; padding: 10px 72px 10px 14px; font: .86rem/1.55 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.copy { position: absolute; right: 6px; top: 6px; font: 500 .75rem system-ui, sans-serif; color: var(--muted); background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+.copy:hover { color: var(--accent); border-color: var(--accent); }
+.copy.done { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); }
+pre.tree { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font: .84rem/1.65 var(--mono); overflow-x: auto; }
+pre.tree span { color: var(--muted); }
+pre.tree a { font-weight: 600; text-decoration: none; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; background: var(--code); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card h3 { margin: 0 0 4px; }
+.card h3.kind { font: 700 1rem var(--mono); color: var(--accent); }
+.card p { margin: 0 0 8px; font-size: .92rem; }
+.card .grow { flex: 1; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; align-items: center; }
+.note { border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 10px 10px 0; padding: 10px 16px; margin: 12px 0; }
+.note p { margin: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.seg button { font: inherit; font-size: .88rem; color: var(--fg); background: transparent; border: 0; border-right: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--code); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.seg.mono button { font-family: var(--mono); font-size: .84rem; }
+footer { max-width: 860px; margin: 0 auto; padding: 16px 24px 40px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .cards, .cards.two { grid-template-columns: 1fr; } header { padding: 10px 16px; gap: 12px; } header nav { display: none; }
+  main { padding: 24px 16px 56px; } footer { padding: 16px; } }
+@media print { header, .copy { display: none; } }
+
+.builder { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+.builder h3 { margin: 0 0 12px; }
+.row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 9px; }
+.row > .label { font: 600 .84rem var(--mono); color: var(--muted); }
+.row input[type="text"] { font: .9rem var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; width: 100%; max-width: 320px; }
+.row input[aria-invalid="true"] { border-color: var(--bad); }
+.row label.check { display: flex; gap: 8px; align-items: center; font-size: .9rem; }
+.err { color: var(--bad); font-size: .85rem; margin: -2px 0 10px 74px; }
+.notes { margin: 2px 0 0; padding-left: 18px; font-size: .86rem; color: var(--muted); }
+.notes:empty { display: none; }
+.then { margin-top: 10px; font-size: .9rem; }
+.use { font: inherit; font-size: .84rem; cursor: pointer; background: var(--soft); color: var(--accent); border: 1px solid transparent; border-radius: 6px; padding: 3px 10px; }
+.use:hover { border-color: var(--accent); }
+@media (max-width: 720px) { .row { grid-template-columns: 1fr; gap: 4px; } .err { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header><a class="name" href="#">Skeleton <span>v0.2.0</span></a><nav><a href="#uso">Uso</a><a href="#comando">Componi il comando</a><a href="#tipi">I tipi</a><a href="#struttura">Struttura</a><a href="#documentazione">Documentazione</a></nav></header>
+<main>
+<h1>Skeleton</h1>
+<p class="lead">Un comando per cominciare al meglio un nuovo progetto, partendo da una struttura di default scelta in base al task. Crea la cartella, il codice di partenza già funzionante, la documentazione in <code>DOC/</code> e il primo commit. Se richiesto, crea anche il repository su GitHub.</p>
+
+<section id="uso"><h2>Uso</h2>
+<p>Installa il comando una volta:</p>
+<div class="code"><pre>uv tool install --editable ~/Projects/Skeleton</pre><button class="copy" type="button">Copia</button></div>
+<p>Poi crea un progetto da qualsiasi cartella:</p>
+<div class="code"><pre>skeleton kind=library name=mio_progetto gh=private</pre><button class="copy" type="button">Copia</button></div>
+<p>Il progetto nasce in <code>&lt;dest&gt;/&lt;name&gt;</code>. Senza <code>dest</code>, accanto a Skeleton: con Skeleton in <code>~/Projects/Skeleton</code>, in <code>~/Projects/&lt;name&gt;</code>.</p>
+<p>Senza installare nulla funziona anche dalla cartella di Skeleton: <code>python3 skeleton kind=… name=…</code>.</p>
+
+<div class="builder" id="comando">
+<h3>Componi il comando</h3>
+<div class="row"><span class="label">kind</span><div class="seg" data-field="kind" role="group" aria-label="kind"><button type="button" data-v="library" aria-pressed="true">library</button><button type="button" data-v="analysis" aria-pressed="false">analysis</button><button type="button" data-v="website" aria-pressed="false">website</button></div></div>
+<div class="row"><label class="label" for="f-name">name</label><input type="text" id="f-name" value="mio_progetto" spellcheck="false" autocomplete="off" aria-describedby="name-err"></div>
+<p class="err" id="name-err" hidden></p>
+<div class="row"><span class="label">gh</span><div class="seg" data-field="gh" role="group" aria-label="gh"><button type="button" data-v="" aria-pressed="true">solo in locale</button><button type="button" data-v="private" aria-pressed="false">private</button><button type="button" data-v="public" aria-pressed="false">public</button></div></div>
+<div class="row"><label class="label" for="f-dest">dest</label><input type="text" id="f-dest" placeholder="accanto a Skeleton" spellcheck="false" autocomplete="off"></div>
+<div class="row"><span class="label">dry</span><label class="check"><input type="checkbox" id="f-dry"> mostra cosa farebbe, senza fare nulla</label></div>
+<div class="row"><span class="label">avvio</span><div class="seg" data-field="run" role="group" aria-label="run"><button type="button" data-v="skeleton" aria-pressed="true">skeleton (installato)</button><button type="button" data-v="python3 skeleton" aria-pressed="false">python3 skeleton</button></div></div>
+<div class="code"><pre id="cmd">skeleton kind=library name=mio_progetto</pre><button class="copy" type="button">Copia</button></div>
+<ul class="notes" id="notes"></ul>
+<div class="then" id="then"><span class="muted">Poi, per provarlo:</span>
+<div class="code"><pre id="try">cd ~/Projects/mio_progetto &amp;&amp; uv sync &amp;&amp; uv run python -m mio_progetto</pre><button class="copy" type="button">Copia</button></div></div>
+</div>
+
+<div class="tablewrap"><table><thead><tr><th>argomento</th><th>valori</th><th>default</th></tr></thead><tbody>
+<tr><td><code>kind</code></td><td><code>library</code>, <code>analysis</code>, <code>website</code></td><td>obbligatorio</td></tr>
+<tr><td><code>name</code></td><td>nome della cartella (e del repository): lettere, cifre, <code>-</code> e <code>_</code></td><td>obbligatorio</td></tr>
+<tr><td><code>gh</code></td><td><code>private</code> o <code>public</code>: crea il repository su GitHub e fa il push</td><td>solo in locale</td></tr>
+<tr><td><code>dest</code></td><td>dove creare la cartella</td><td>la cartella che contiene Skeleton, es. <code>~/Projects</code></td></tr>
+<tr><td><code>dry</code></td><td><code>true</code>: mostra cosa farebbe, senza fare nulla</td><td><code>false</code></td></tr>
+</tbody></table></div>
+<p>Gli argomenti sono coppie <code>chiave=valore</code>, come in Hydra.</p>
+</section>
+
+<section id="tipi"><h2>I tipi di progetto</h2>
+<p>Ogni tipo è un progetto piccolo e vero. Il suo toy-example si prova in pochi minuti e non usa funzioni avanzate. La cartella <code>kinds/&lt;kind&gt;/</code> è già il progetto che verrà generato.</p>
+<div class="cards"><div class="card"><h3 class="kind">library</h3><p class="muted">per librerie Python versionate</p><p class="grow">una rete neurale contro la persistenza: chi prevede meglio il prossimo punto di una serie</p>
+<p><code>uv sync &amp;&amp; uv run python -m &lt;nome&gt;</code></p>
+<div class="links"><a href="kinds/library/README.html">README</a><a href="kinds/library/DOC/README.md">DOC</a><button class="use" type="button" data-kind="library">usa nel comando</button></div></div><div class="card"><h3 class="kind">analysis</h3><p class="muted">per analisi di dati, come i report per un cliente</p><p class="grow">quanto pesano i formati di file, cosa fa lo zip, RAM o disco; dai notebook a un report HTML</p>
+<p><code>uv sync &amp;&amp; uv run python pipeline.py</code></p>
+<div class="links"><a href="kinds/analysis/README.html">README</a><a href="kinds/analysis/DOC/README.md">DOC</a><button class="use" type="button" data-kind="analysis">usa nel comando</button></div></div><div class="card"><h3 class="kind">website</h3><p class="muted">per siti con frontend e backend</p><p class="grow">un sito che spiega come funzionano i siti</p>
+<p><code>python3 backend/server.py</code></p>
+<div class="links"><a href="kinds/website/README.html">README</a><a href="kinds/website/DOC/README.md">DOC</a><button class="use" type="button" data-kind="website">usa nel comando</button></div></div></div>
+<p>Ogni kind ha:</p>
+<ul>
+<li><code>README.md</code> e <code>README.html</code>: come è fatto e come si prova;</li>
+<li><code>example.html</code>: cosa fa il toy-example, con i risultati di un'esecuzione vera;</li>
+<li><code>DOC/</code>: la documentazione completa del toy-example.</li>
+</ul>
+<p>Il progetto generato è una copia del kind, con il nome scelto al posto dei token (<code>__NAME__</code>, <code>__PACKAGE__</code>, …). In più ha <code>.skeleton.json</code> (tipo, versione e commit di Skeleton da cui è nato) e un repository git su <code>main</code> con il primo commit.</p>
+</section>
+
+<section id="struttura"><h2>Struttura</h2>
+<pre class="tree">Skeleton/
+├── README.md, README.html   <span>questo file</span>
+├── <a href="DOC/README.md">DOC/</a>                     <span>la documentazione di Skeleton, come progetto a sé</span>
+├── <a href="kinds/">kinds/</a>                   <span>i tipi di progetto</span>
+│   └── &lt;kind&gt;/              <span>un progetto completo: è ciò che il comando copia</span>
+│       ├── README.md, README.html
+│       ├── example.html     <span>il toy-example spiegato, con risultati veri</span>
+│       ├── DOC/             <span>la documentazione del toy-example</span>
+│       └── …                <span>il codice: src/, notebooks/, backend/, …</span>
+├── <a href="skeleton/">skeleton/</a>                <span>il comando, solo libreria standard Python</span>
+│   ├── <a href="skeleton/cli.py">cli.py</a>               <span>gli argomenti chiave=valore</span>
+│   └── <a href="skeleton/generate.py">generate.py</a>          <span>copia il kind, completa DOC/, scrive .skeleton.json, fa il commit</span>
+├── <a href="template/DOC/README.md">template/DOC/</a>            <span>come deve essere strutturata una documentazione per essere efficace</span>
+└── <a href="pyproject.toml">pyproject.toml</a>           <span>versione e comando skeleton</span></pre>
+<p><b>Aggiungere un tipo:</b> una cartella <code>kinds/&lt;nuovo&gt;/</code> con un progetto che funziona, il suo <code>README.md</code> e la sua <code>DOC/</code>, scritta seguendo <code>template/DOC/</code>. Ciò che il <code>.gitignore</code> del kind esclude non viene copiato. Un file del modello che manca nella <code>DOC/</code> del kind arriva da <code>template/DOC/</code>. Nel kind il <code>pyproject.toml</code> si chiama <code>pyproject.template.toml</code>, così un IDE come PyCharm non lo scambia per un progetto; il comando lo copia con il nome giusto.</p>
+<p><b>Sottocategorie: per ora no.</b> Un nuovo kind nasce quando il cuore del progetto è diverso, non per una variante: se due librerie divergono davvero, si aggiunge <code>library-minimal</code>.</p>
+</section>
+
+<section id="documentazione"><h2>Documentazione</h2>
+<ul>
+<li><a href="DOC/README.md"><code>DOC/</code></a> documenta Skeleton: chi lo usa parte dal <a href="DOC/1_MANUALE.md">MANUALE</a>, chi lo sviluppa dalla <a href="DOC/0_DEV_ROADMAP.md">DEV_ROADMAP</a>.</li>
+<li><a href="template/DOC/README.md"><code>template/DOC/</code></a> è la versione di partenza della documentazione usata nei vari kind. Nel nuovo progetto arriva compilata per il toy-example; poi si compila o si completa in base alle necessità. Le regole con cui è scritta sono in <a href="template/DOC/RATIONALE.md">RATIONALE.md</a>. Una copia non compilata, da usare anche fuori da Skeleton, sta in <code>~/Projects/DOC</code>.</li>
+<li><b>Versione:</b> in <code>pyproject.toml</code> e <code>skeleton/__init__.py</code>, più un tag <code>vX.Y.Z</code>. Ogni progetto la registra in <code>.skeleton.json</code>.</li>
+<li><b>Git:</b> un ramo <code>main</code>, un commit per punto chiuso, messaggi di una riga in italiano <code>[ADD]: …</code>, <code>[MOD]: …</code>, <code>[DEL]: …</code>.</li>
+</ul>
+</section>
+</main>
+<script>
+"use strict";
+
+document.addEventListener("click", async e => {             // pulsanti Copia
+  const b = e.target.closest(".copy"); if (!b) return;
+  const text = b.parentElement.querySelector("pre").innerText.trim();
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch {
+    const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove();
+  }
+  b.textContent = ok ? "Copiato" : "Non copiato"; b.classList.toggle("done", ok);
+  setTimeout(() => { b.textContent = "Copia"; b.classList.remove("done"); }, 1400);
+});
+(() => {                                                     // la voce del menu della sezione che stai leggendo
+  const links = [...document.querySelectorAll("header nav a[href^='#']")];
+  const spy = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-80px 0px -60% 0px" });
+  links.forEach(a => { const s = document.getElementById(a.getAttribute("href").slice(1)); if (s) spy.observe(s); });
+})();
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KEYWORDS = new Set(("and as assert async await break class continue def del elif else except finally for " +
+  "from global if import in is lambda nonlocal not or pass raise return try while with yield").split(" "));
+const state = { kind: "library", gh: "", run: "skeleton" };
+const nameI = $("#f-name"), destI = $("#f-dest"), dryI = $("#f-dry");
+const HOME_OF_SKELETON = (() => {                                       // la cartella che contiene Skeleton, se la pagina è aperta da disco
+  if (location.protocol !== "file:") return "~/Projects";
+  const dir = decodeURIComponent(location.pathname).split("/").slice(0, -2).join("/");
+  return dir.replace(/^\/(home|Users)\/[^/]+/, "~") || "~/Projects";
+})();
+const pkgOf = n => n.toLowerCase().replace(/[^0-9a-z_]/g, "_");          // come package_name() in generate.py
+function sh(s) {                                                          // virgolette solo se servono; ~/ resta fuori
+  if (/^[\w@%+=:,./~-]+$/.test(s)) return s;
+  const home = s.startsWith("~/") ? "~/" : "";
+  return home + "'" + s.slice(home.length).replace(/'/g, "'\\''") + "'";
+}
+function render() {
+  const name = nameI.value.trim(), dest = destI.value.trim(), dry = dryI.checked, pkg = pkgOf(name);
+  let err = "";
+  if (!name) err = "name è obbligatorio.";
+  else if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(name)) err = "name: lettere, cifre, - e _, e comincia con una lettera.";
+  else if (KEYWORDS.has(pkg)) err = `«${pkg}» è una parola riservata di Python: non può essere il nome del pacchetto.`;
+  $("#name-err").hidden = !err; $("#name-err").textContent = err; nameI.setAttribute("aria-invalid", !!err);
+  const parts = [state.run, "kind=" + state.kind, "name=" + sh(name)];
+  if (state.gh) parts.push("gh=" + state.gh);
+  if (dest) parts.push("dest=" + sh(dest));
+  if (dry) parts.push("dry=true");
+  $("#cmd").textContent = parts.join(" ");
+  const notes = [];
+  if (state.gh) notes.push("gh= crea il repository nell'account con cui il GitHub CLI ha fatto il login, poi fa il push.");
+  if (state.gh === "public") notes.push("public: chiunque vede il repository e la sua storia, con nome ed email dei commit.");
+  if (dry) notes.push("dry=true non scrive nulla: il comando mostra solo i passi.");
+  $("#notes").replaceChildren(...notes.map(n => Object.assign(document.createElement("li"), { textContent: n })));
+  const path = (dest ? dest.replace(/\/+$/, "") : HOME_OF_SKELETON) + "/" + name;
+  const run = { library: `uv sync && uv run python -m ${pkg}`, analysis: "uv sync && uv run python pipeline.py", website: "python3 backend/server.py" }[state.kind];
+  $("#try").textContent = `cd ${sh(path)} && ${run}`;
+  $("#then").hidden = dry || !!err;
+}
+function setSeg(field, v) {
+  state[field] = v;
+  $$(`.seg[data-field="${field}"] button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+  render();
+}
+$$(".seg[data-field]").forEach(seg => seg.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSeg(seg.dataset.field, b.dataset.v); }));
+[nameI, destI].forEach(i => i.addEventListener("input", render));
+dryI.addEventListener("change", render);
+$$(".use").forEach(b => b.addEventListener("click", () => {
+  setSeg("kind", b.dataset.kind); $("#comando").scrollIntoView({ block: "start" }); nameI.focus({ preventScroll: true }); nameI.select();
+}));
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__ · esempio</title>
+<style>
+:root { --bg: #f8f8f6; --fg: #1c1c1e; --muted: #64646a; --line: #e2e2de; --card: #fff; --accent: #1f6f52; --accent-fg: #fff;
+  --soft: #e6f0eb; --code: #f0f0ec; --bad: #b3261e; --good: #006c10;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141416; --fg: #ebebed; --muted: #9b9ba3; --line: #2c2c31; --card: #1b1b1f;
+  --accent: #6cc39b; --accent-fg: #0c1d15; --soft: #1c2d25; --code: #232328; --bad: #f2867e; --good: #53c556; } }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 12px 24px;
+  background: var(--bg); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header .name { font-weight: 700; color: var(--fg); text-decoration: none; white-space: nowrap; }
+header .name span { font-weight: 400; color: var(--muted); }
+header nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; }
+header nav a, header .other { color: var(--muted); text-decoration: none; font-size: .9rem; white-space: nowrap; }
+header nav a:hover, header nav a.on, header .other:hover { color: var(--accent); }
+header .other { margin-left: auto; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
+h2 { font-size: 1.35rem; margin: 0 0 10px; }
+h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+section { margin-top: 44px; }
+p, li { max-width: 72ch; }
+.lead { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+:not(pre) > code { background: var(--code); padding: .08em .35em; border-radius: 4px; font: .88em var(--mono); }
+.code { position: relative; margin: 8px 0 14px; }
+.code pre { margin: 0; background: var(--code); border-radius: 8px; padding: 10px 72px 10px 14px; font: .86rem/1.55 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.copy { position: absolute; right: 6px; top: 6px; font: 500 .75rem system-ui, sans-serif; color: var(--muted); background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+.copy:hover { color: var(--accent); border-color: var(--accent); }
+.copy.done { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); }
+pre.tree { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font: .84rem/1.65 var(--mono); overflow-x: auto; }
+pre.tree span { color: var(--muted); }
+pre.tree a { font-weight: 600; text-decoration: none; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; background: var(--code); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card h3 { margin: 0 0 4px; }
+.card h3.kind { font: 700 1rem var(--mono); color: var(--accent); }
+.card p { margin: 0 0 8px; font-size: .92rem; }
+.card .grow { flex: 1; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; align-items: center; }
+.note { border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 10px 10px 0; padding: 10px 16px; margin: 12px 0; }
+.note p { margin: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.seg button { font: inherit; font-size: .88rem; color: var(--fg); background: transparent; border: 0; border-right: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--code); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.seg.mono button { font-family: var(--mono); font-size: .84rem; }
+footer { max-width: 860px; margin: 0 auto; padding: 16px 24px 40px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .cards, .cards.two { grid-template-columns: 1fr; } header { padding: 10px 16px; gap: 12px; } header nav { display: none; }
+  main { padding: 24px 16px 56px; } footer { padding: 16px; } }
+@media print { header, .copy { display: none; } }
+
+:root { --s1: #257de0; --s2: #f47230; --truth: #8c8c92; --grid: #e7e7e7; --axis: #c2c2c2; --wash: rgba(37, 125, 224, .07); }
+@media (prefers-color-scheme: dark) { :root { --s1: #338ced; --s2: #e76624; --truth: #85858d; --grid: #303030; --axis: #474747; --wash: rgba(51, 140, 237, .10); } }
+.figure { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 10px; margin: 12px 0; }
+.figure .title { font-weight: 600; margin: 0; }
+.figure .sub { color: var(--muted); font-size: .86rem; margin: 4px 0 2px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 8px 0; font-size: .9rem; }
+.controls input[type="range"] { width: 240px; accent-color: var(--accent); }
+.formula { font: .86rem var(--mono); color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85rem; margin: 4px 0 2px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.key { display: inline-block; } .key.line { width: 16px; height: 2px; border-radius: 1px; } .key.dot { width: 9px; height: 9px; border-radius: 50%; }
+.k1 { background: var(--s1); } .k2 { background: var(--s2); } .kt { background: var(--truth); }
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; font: 12px system-ui, sans-serif; }
+svg.chart .grid line { stroke: var(--grid); }
+svg.chart .axis { stroke: var(--axis); }
+svg.chart .tick, svg.chart .axislabel, svg.chart .shadelabel, svg.chart .note { fill: var(--muted); font-variant-numeric: tabular-nums; }
+svg.chart .rowlabel { fill: var(--fg); font: 12.5px var(--mono); }
+svg.chart .shade { fill: var(--wash); }
+svg.chart path.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+svg.chart path.line.dense { stroke-width: 1.5; }
+svg.chart .s1 { stroke: var(--s1); } svg.chart .s2 { stroke: var(--s2); }
+svg.chart .dot { stroke: var(--card); stroke-width: 2; } svg.chart .dot.s1 { fill: var(--s1); } svg.chart .dot.s2 { fill: var(--s2); }
+svg.chart .dot.truth { fill: var(--truth); stroke: none; }
+svg.chart .link { stroke: var(--axis); stroke-width: 2; }
+svg.chart .cross { stroke: var(--muted); }
+svg.chart .hit { fill: transparent; cursor: crosshair; } svg.chart .hitdot { fill: transparent; cursor: pointer; }
+#tip { position: fixed; z-index: 30; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: .82rem; box-shadow: 0 6px 20px rgba(0,0,0,.12); min-width: 140px; }
+#tip .t { color: var(--muted); margin-bottom: 4px; } #tip .r { display: flex; align-items: center; gap: 8px; }
+#tip .r b { font-variant-numeric: tabular-nums; } #tip .r span { color: var(--muted); }
+</style>
+</head>
+<body>
+<header><a class="name" href="#">__NAME__ <span>· esempio</span></a><nav><a href="#domanda">La domanda</a><a href="#formati">I formati</a><a href="#peso">Peso e zip</a><a href="#tempi">Scrivere e leggere</a><a href="#codice">Il codice</a></nav></header>
+<main>
+<h1>Quanto pesa un formato di file?</h1>
+<p class="lead">Il toy-example di questa analisi risponde a una domanda di tutti i giorni con dati, misure e un report: quale formato usare per salvare una tabella.</p>
+<div class="code"><pre>uv sync &amp;&amp; uv run python pipeline.py</pre><button class="copy" type="button">Copia</button></div>
+
+<section id="domanda"><h2>1. La domanda</h2>
+<p>La stessa tabella di 50.000 righe (un id, una data, una categoria, due numeri, un testo breve) viene scritta e riletta in 7 formati, tre volte ciascuno. Quattro domande: perché esistono, quanto pesano, cosa fa lo zip, conta la RAM o il disco?</p>
+<p>Il percorso: <code>pipeline.py</code> esegue i notebook in ordine → il notebook chiama le funzioni di <code>src/</code> → <code>reports/01.md</code> dà il testo → <code>out/01_file_formats.html</code> è il report. La prima volta servono 51 s, quasi tutti per le misure; poi 6 s, perché le misure restano in cache.</p>
+</section>
+
+<section id="formati"><h2>2. I 7 formati</h2>
+<div class="tablewrap"><table><thead><tr><th>formato</th><th class="num">nato nel</th><th>perché</th><th>pro</th><th>contro</th></tr></thead><tbody><tr><td><code>csv</code></td><td class="num">1972</td><td>scambiare tabelle tra programmi diversi, come testo semplice</td><td>lo apre qualunque programma</td><td>pesante, perde i tipi (date, null)</td></tr><tr><td><code>pickle</code></td><td class="num">1995</td><td>salvare oggetti Python così come sono</td><td>veloce, qualunque oggetto</td><td>solo Python, insicuro da fonti esterne</td></tr><tr><td><code>sqlite</code></td><td class="num">2000</td><td>un database relazionale in un solo file, senza server</td><td>query SQL, più tabelle collegate</td><td>un solo scrittore alla volta</td></tr><tr><td><code>json</code></td><td class="num">2001</td><td>mandare dati strutturati tra browser e server</td><td>annidato, universale sul web</td><td>ripete i nomi dei campi su ogni riga</td></tr><tr><td><code>xlsx</code></td><td class="num">2007</td><td>fogli di calcolo con formule e formattazione</td><td>lo usano tutti in azienda</td><td>lento, binario, limite di righe</td></tr><tr><td><code>parquet</code></td><td class="num">2013</td><td>analisi su grandi dati: a colonne e compresso</td><td>piccolo, veloce, tiene i tipi</td><td>non si legge a mano</td></tr><tr><td><code>feather</code></td><td class="num">2016</td><td>passare tabelle tra Python e R alla velocità della memoria</td><td>lettura e scrittura velocissime</td><td>pesa più di parquet</td></tr></tbody></table></div>
+</section>
+
+<section id="peso"><h2>3. Quanto pesano, e cosa fa lo zip</h2>
+<p>Il più leggero è parquet, il più pesante JSON: 7,6 volte tanto, per gli stessi dati. Lo zip toglie l'87 % a JSON, che ripete i nomi dei campi su ogni riga, ma solo il 2 % a XLSX, che è già compresso dentro.</p>
+<div class="figure"><p class="title">Peso del file, prima e dopo lo zip (MB)</p>
+<div class="legend"><span><i class="key dot k1"></i>file</span><span><i class="key dot k2"></i>zip</span><span class="muted">a destra: quanto toglie lo zip</span></div>
+<div id="ch-size"></div></div>
+</section>
+
+<section id="tempi"><h2>4. Scrivere e leggere</h2>
+<p>Scala logaritmica: ogni tacca vale 10 volte la precedente. XLSX è circa 2.000 volte più lento di pickle a scrivere su disco. Disco e RAM costano quasi lo stesso, perché la cache del sistema operativo nasconde il disco: conta il formato, non dove si scrive.</p>
+<div class="figure"><p class="title">Tempo per scrivere e rileggere 50.000 righe</p>
+<div class="controls"><div class="seg" id="where" role="group" aria-label="dove"><button type="button" data-v="disk" aria-pressed="true">su disco</button><button type="button" data-v="ram" aria-pressed="false">in RAM</button></div>
+<div class="legend"><span><i class="key dot k1"></i>scrittura</span><span><i class="key dot k2"></i>lettura</span></div></div>
+<div id="ch-time"></div></div>
+</section>
+
+<section id="codice"><h2>5. Dove guardare nel codice</h2>
+<div class="tablewrap"><table><thead><tr><th>file</th><th>cosa fa</th></tr></thead><tbody>
+<tr><td><a href="pipeline.py"><code>pipeline.py</code></a></td><td>i notebook in ordine, ognuno cronometrato</td></tr>
+<tr><td><a href="notebooks/01_file_formats.ipynb"><code>notebooks/01_file_formats.ipynb</code></a></td><td>il flusso: una cella per domanda</td></tr>
+<tr><td><a href="src/formats.py"><code>src/formats.py</code></a></td><td>i 7 formati: storia, scrittura, lettura, zip</td></tr>
+<tr><td><a href="src/nb01.py"><code>src/nb01.py</code></a></td><td>ciò che chiama il notebook: una funzione per domanda</td></tr>
+<tr><td><a href="src/report.py"><code>src/report.py</code></a> e <a href="reports/01.md"><code>reports/01.md</code></a></td><td>dal testo al report HTML, con numeri e figure</td></tr>
+</tbody></table></div>
+</section>
+</main>
+<footer>Dati di un'esecuzione vera del 2026-12-14, su CPU. Quando il toy-example lascia il posto al lavoro vero, questa pagina si riscrive o si toglie, come la <code>DOC/</code>.</footer>
+<script type="application/json" id="data">{"csv":{"size_mb":2.293493,"zip_mb":0.589673,"zip_saving":0.742893,"write_disk_s":0.060768,"read_disk_s":0.005742,"write_ram_s":0.058798,"read_ram_s":0.009127},"json":{"size_mb":5.393456,"zip_mb":0.708293,"zip_saving":0.868675,"write_disk_s":0.034879,"read_disk_s":0.099535,"write_ram_s":0.034256,"read_ram_s":0.108057},"xlsx":{"size_mb":1.760962,"zip_mb":1.729201,"zip_saving":0.018036,"write_disk_s":3.07513,"read_disk_s":2.154767,"write_ram_s":3.054038,"read_ram_s":2.368566},"sqlite":{"size_mb":2.629632,"zip_mb":0.94082,"zip_saving":0.642224,"write_disk_s":0.136204,"read_disk_s":0.08259,"write_ram_s":0.13505,"read_ram_s":0.219675},"pickle":{"size_mb":2.846201,"zip_mb":0.722011,"zip_saving":0.746325,"write_disk_s":0.001454,"read_disk_s":0.000407,"write_ram_s":0.000257,"read_ram_s":0.000188},"parquet":{"size_mb":0.714215,"zip_mb":0.476718,"zip_saving":0.332529,"write_disk_s":0.008529,"read_disk_s":0.0029,"write_ram_s":0.008524,"read_ram_s":0.003765},"feather":{"size_mb":1.43481,"zip_mb":0.664023,"zip_saving":0.537205,"write_disk_s":0.002891,"read_disk_s":0.001438,"write_ram_s":0.00279,"read_ram_s":0.001052}}</script>
+<script>
+"use strict";
+
+document.addEventListener("click", async e => {             // pulsanti Copia
+  const b = e.target.closest(".copy"); if (!b) return;
+  const text = b.parentElement.querySelector("pre").innerText.trim();
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch {
+    const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove();
+  }
+  b.textContent = ok ? "Copiato" : "Non copiato"; b.classList.toggle("done", ok);
+  setTimeout(() => { b.textContent = "Copia"; b.classList.remove("done"); }, 1400);
+});
+(() => {                                                     // la voce del menu della sezione che stai leggendo
+  const links = [...document.querySelectorAll("header nav a[href^='#']")];
+  const spy = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-80px 0px -60% 0px" });
+  links.forEach(a => { const s = document.getElementById(a.getAttribute("href").slice(1)); if (s) spy.observe(s); });
+})();
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const num = (v, d) => v.toLocaleString("it-IT", { minimumFractionDigits: d, maximumFractionDigits: d });
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.append(e);
+  return e;
+}
+const tip = document.createElement("div"); tip.id = "tip"; tip.hidden = true; document.body.append(tip);
+function showTip(x, y, title, rows) {                         // testo sempre con textContent
+  const t = document.createElement("div"); t.className = "t"; t.textContent = title;
+  tip.replaceChildren(t, ...rows.map(r => {
+    const d = document.createElement("div"); d.className = "r";
+    const k = document.createElement("i"); k.className = "key " + (r.key || "line") + " " + r.cls;
+    const b = document.createElement("b"); b.textContent = r.value;
+    const s = document.createElement("span"); s.textContent = r.label;
+    d.append(k, b, s); return d;
+  }));
+  tip.hidden = false;
+  tip.style.left = Math.min(x + 14, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = (y + 14 + tip.offsetHeight > innerHeight ? y - tip.offsetHeight - 10 : y + 14) + "px";
+}
+const hideTip = () => { tip.hidden = true; };
+function niceTicks(lo, hi, count) {
+  const raw = (hi - lo) / count, mag = 10 ** Math.floor(Math.log10(raw)), r = raw / mag;
+  const step = (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag;
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, ticks = [];
+  for (let v = a; v <= b + step / 2; v += step) ticks.push(+v.toFixed(12) + 0);
+  return { ticks, lo: a, hi: b, dec: Math.max(0, -Math.floor(Math.log10(step) + 1e-9)) };
+}
+/* Linee con mirino: la linea verticale cerca il punto più vicino, il tooltip elenca ogni serie. */
+function lineChart(box, o) {
+  box.replaceChildren();
+  const W = Math.max(320, box.clientWidth || 760), H = o.h || 240, m = { l: 48, r: 16, t: 18, b: 36 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": o.label }, box);
+  const n = o.x.length, all = o.series.flatMap(s => s.values), yt = niceTicks(Math.min(...all), Math.max(...all), 5);
+  const xLo = o.x[0], xHi = o.x[n - 1];
+  const X = v => m.l + (v - xLo) / (xHi - xLo) * (W - m.l - m.r), Y = v => H - m.b - (v - yt.lo) / (yt.hi - yt.lo) * (H - m.t - m.b);
+  if (o.shade) {
+    el("rect", { class: "shade", x: X(o.shade.from), y: m.t, width: X(xHi) - X(o.shade.from), height: H - m.t - m.b }, svg);
+    el("text", { class: "shadelabel", x: X(o.shade.from) + 8, y: m.t + 14 }, svg, o.shade.label);
+    el("text", { class: "shadelabel", x: m.l + 8, y: m.t + 14 }, svg, o.shade.before);
+  }
+  const g = el("g", { class: "grid" }, svg);
+  yt.ticks.forEach(v => { el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
+    el("text", { class: "tick", x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, svg, num(v, yt.dec)); });
+  el("line", { class: "axis", x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }, svg);
+  o.xTicks.forEach(v => el("text", { class: "tick", x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, svg, o.xFmt(v)));
+  el("text", { class: "axislabel", x: W - m.r, y: H - 2, "text-anchor": "end" }, svg, o.xLabel);
+  o.series.forEach(s => {
+    if (s.type === "dots") s.values.forEach((v, i) => el("circle", { class: "dot truth", cx: X(o.x[i]), cy: Y(v), r: 3 }, svg));
+    else el("path", { class: "line " + s.cls + (n > 300 ? " dense" : ""), d: s.values.map((v, i) => (i ? "L" : "M") + X(o.x[i]).toFixed(1) + " " + Y(v).toFixed(1)).join("") }, svg);
+  });
+  const lines = o.series.filter(s => s.type !== "dots");
+  const cross = el("line", { class: "cross", y1: m.t, y2: H - m.b, visibility: "hidden" }, svg);
+  const marks = lines.map(s => el("circle", { class: "dot " + s.cls, r: 4.5, visibility: "hidden" }, svg));
+  const hit = el("rect", { class: "hit", x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b }, svg);
+  hit.addEventListener("pointermove", e => {
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    const sx = p.matrixTransform(svg.getScreenCTM().inverse()).x;
+    const i = Math.max(0, Math.min(n - 1, Math.round((sx - m.l) / (W - m.l - m.r) * (n - 1))));
+    cross.setAttribute("x1", X(o.x[i])); cross.setAttribute("x2", X(o.x[i])); cross.setAttribute("visibility", "visible");
+    lines.forEach((s, k) => { marks[k].setAttribute("cx", X(o.x[i])); marks[k].setAttribute("cy", Y(s.values[i])); marks[k].setAttribute("visibility", "visible"); });
+    showTip(e.clientX, e.clientY, o.tipTitle(i), o.tipRows(i));
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); marks.forEach(c => c.setAttribute("visibility", "hidden")); hideTip(); });
+}
+/* Righe con due punti collegati (prima e dopo, scrittura e lettura): una riga per categoria. */
+function dumbbell(box, o) {
+  box.replaceChildren();
+  const W = Math.max(320, box.clientWidth || 760), row = 34, m = { l: 76, r: o.right ?? 64, t: 6, b: 34 }, H = m.t + o.rows.length * row + m.b;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": o.label }, box);
+  const pw = W - m.l - m.r; let X, ticks;
+  if (o.log) { const lo = Math.log10(o.min), hi = Math.log10(o.max); X = v => m.l + (Math.log10(v) - lo) / (hi - lo) * pw;
+    ticks = []; for (let p = lo; p <= hi; p++) ticks.push(10 ** p); }
+  else { const t = niceTicks(0, o.max, Math.max(3, Math.min(6, Math.floor(pw / 60)))); X = v => m.l + v / t.hi * pw; ticks = t.ticks; }
+  const g = el("g", { class: "grid" }, svg), every = pw / ticks.length < (o.log ? 52 : 30) ? 2 : 1;
+  ticks.forEach((v, i) => { el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b }, g);
+    if (i % every === 0) el("text", { class: "tick", x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, svg, o.tickFmt(v)); });
+  el("text", { class: "axislabel", x: W - m.r, y: H - 2, "text-anchor": "end" }, svg, o.xLabel);
+  o.rows.forEach((r, i) => {
+    const y = m.t + i * row + row / 2;
+    el("text", { class: "rowlabel", x: m.l - 12, y: y + 4, "text-anchor": "end" }, svg, r.label);
+    el("line", { class: "link", x1: X(r.a), x2: X(r.b), y1: y, y2: y }, svg);
+    [["a", "s1"], ["b", "s2"]].forEach(([k, cls]) => {
+      el("circle", { class: "dot " + cls, cx: X(r[k]), cy: y, r: 5.5 }, svg);
+      const h = el("circle", { class: "hitdot", cx: X(r[k]), cy: y, r: 12, tabindex: 0, "aria-label": `${r.label}, ${o[k + "Name"]}: ${o.fmt(r[k])}` }, svg);
+      const show = (cx, cy) => showTip(cx, cy, r.label, [{ key: "dot", cls: "k1", value: o.fmt(r.a), label: o.aName }, { key: "dot", cls: "k2", value: o.fmt(r.b), label: o.bName }]);
+      h.addEventListener("pointermove", e => show(e.clientX, e.clientY)); h.addEventListener("pointerleave", hideTip);
+      h.addEventListener("focus", () => { const b = h.getBoundingClientRect(); show(b.right, b.top); }); h.addEventListener("blur", hideTip);
+    });
+    if (r.note) el("text", { class: "note", x: W - m.r + 12, y: y + 4 }, svg, r.note);
+  });
+}
+function onWidthChange(draw) {                                 // ridisegna quando cambia la larghezza
+  let w = innerWidth, t = null;
+  addEventListener("resize", () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(draw, 150); });
+}
+
+const F = JSON.parse($("#data").textContent);
+const sec = s => s < 0.001 ? num(s * 1000, 2) + " ms" : s < 1 ? num(s * 1000, 0) + " ms" : num(s, 2) + " s";
+let where = "disk";
+function size() {
+  const ks = Object.keys(F).sort((a, b) => F[b].size_mb - F[a].size_mb);
+  dumbbell($("#ch-size"), { label: "Peso di ogni formato prima e dopo lo zip, in MB", max: 6, tickFmt: v => num(v, 0), xLabel: "MB",
+    fmt: v => num(v, 2) + " MB", aName: "file", bName: "zip",
+    rows: ks.map(k => ({ label: k, a: F[k].size_mb, b: F[k].zip_mb, note: `−${num(F[k].zip_saving * 100, 0)} %` })) });
+}
+function time() {
+  const w = where === "disk" ? ["write_disk_s", "read_disk_s"] : ["write_ram_s", "read_ram_s"];
+  const ks = Object.keys(F).sort((a, b) => F[a][w[0]] - F[b][w[0]]);
+  dumbbell($("#ch-time"), { label: `Tempo di scrittura e lettura ${where === "disk" ? "su disco" : "in RAM"}, scala logaritmica`,
+    log: true, min: 1e-4, max: 10, right: 20, xLabel: "secondi, scala logaritmica",
+    tickFmt: v => v < 1e-3 ? "0,1 ms" : v < 1 ? num(v * 1000, 0) + " ms" : num(v, 0) + " s",
+    fmt: sec, aName: "scrittura", bName: "lettura", rows: ks.map(k => ({ label: k, a: F[k][w[0]], b: F[k][w[1]] })) });
+}
+$("#where").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; where = b.dataset.v;
+  $$("#where button").forEach(x => x.setAttribute("aria-pressed", x === b)); time(); });
+onWidthChange(() => { size(); time(); });
+size(); time();
+</script>
+</body>
+</html>

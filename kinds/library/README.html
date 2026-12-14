@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__ · README</title>
+<style>
+:root { --bg: #f8f8f6; --fg: #1c1c1e; --muted: #64646a; --line: #e2e2de; --card: #fff; --accent: #1f6f52; --accent-fg: #fff;
+  --soft: #e6f0eb; --code: #f0f0ec; --bad: #b3261e; --good: #006c10;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141416; --fg: #ebebed; --muted: #9b9ba3; --line: #2c2c31; --card: #1b1b1f;
+  --accent: #6cc39b; --accent-fg: #0c1d15; --soft: #1c2d25; --code: #232328; --bad: #f2867e; --good: #53c556; } }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px; padding: 12px 24px;
+  background: var(--bg); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header .name { font-weight: 700; color: var(--fg); text-decoration: none; white-space: nowrap; }
+header .name span { font-weight: 400; color: var(--muted); }
+header nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; }
+header nav a, header .other { color: var(--muted); text-decoration: none; font-size: .9rem; white-space: nowrap; }
+header nav a:hover, header nav a.on, header .other:hover { color: var(--accent); }
+header .other { margin-left: auto; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
+h2 { font-size: 1.35rem; margin: 0 0 10px; }
+h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+section { margin-top: 44px; }
+p, li { max-width: 72ch; }
+.lead { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+:not(pre) > code { background: var(--code); padding: .08em .35em; border-radius: 4px; font: .88em var(--mono); }
+.code { position: relative; margin: 8px 0 14px; }
+.code pre { margin: 0; background: var(--code); border-radius: 8px; padding: 10px 72px 10px 14px; font: .86rem/1.55 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.copy { position: absolute; right: 6px; top: 6px; font: 500 .75rem system-ui, sans-serif; color: var(--muted); background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+.copy:hover { color: var(--accent); border-color: var(--accent); }
+.copy.done { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); }
+pre.tree { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font: .84rem/1.65 var(--mono); overflow-x: auto; }
+pre.tree span { color: var(--muted); }
+pre.tree a { font-weight: 600; text-decoration: none; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; background: var(--code); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card h3 { margin: 0 0 4px; }
+.card h3.kind { font: 700 1rem var(--mono); color: var(--accent); }
+.card p { margin: 0 0 8px; font-size: .92rem; }
+.card .grow { flex: 1; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .88rem; align-items: center; }
+.note { border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 10px 10px 0; padding: 10px 16px; margin: 12px 0; }
+.note p { margin: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.seg button { font: inherit; font-size: .88rem; color: var(--fg); background: transparent; border: 0; border-right: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--code); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.seg.mono button { font-family: var(--mono); font-size: .84rem; }
+footer { max-width: 860px; margin: 0 auto; padding: 16px 24px 40px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .cards, .cards.two { grid-template-columns: 1fr; } header { padding: 10px 16px; gap: 12px; } header nav { display: none; }
+  main { padding: 24px 16px 56px; } footer { padding: 16px; } }
+@media print { header, .copy { display: none; } }
+</style>
+</head>
+<body>
+<header><a class="name" href="#">__NAME__ <span>· README</span></a><nav><a href="#avvio">Avvio rapido</a><a href="#sfida">La sfida</a><a href="#cosa">Cosa si può fare</a><a href="#come">Come è fatto</a><a href="#doc">Documentazione</a></nav></header>
+<main>
+<h1>__NAME__</h1>
+<p class="lead">Libreria Python. Il toy-example: <b>una rete neurale contro la persistenza</b>. Dati i 32 punti passati di una serie, la rete prevede il prossimo; la persistenza ripete l'ultimo. La rete serve solo se sbaglia meno.</p>
+<section id="avvio"><h2>Avvio rapido</h2>
+<div class="code"><pre>uv sync                          # crea .venv e installa le dipendenze
+uv run python -m __PACKAGE__     # allena la rete sulla serie mix e la confronta con la persistenza</pre><button class="copy" type="button">Copia</button></div>
+<p>L'ultima riga dà il verdetto: <code>mix: val MSE 0.0037 vs persistence 0.0057 → better than the naive baseline</code>.</p>
+</section>
+<section id="sfida"><h2>La sfida</h2>
+<div class="tablewrap"><table><tbody>
+<tr><td style="white-space:nowrap"><b>la rete</b></td><td>32 punti → 64 → 64 → 1: tre livelli lineari, 6.337 parametri; 10 epoche, meno di un secondo su CPU</td></tr>
+<tr><td style="white-space:nowrap"><b>la persistenza</b></td><td>il prossimo valore è uguale all'ultimo: non impara nulla, ed è il minimo da battere</td></tr>
+<tr><td style="white-space:nowrap"><b>le serie</b></td><td>5 serie sintetiche (lineare, seno, coseno, cubo, mix), 2.000 punti più rumore; il primo 80 % allena, l'ultimo 20 % valuta</td></tr>
+<tr><td style="white-space:nowrap"><b>il verdetto</b></td><td>l'errore quadratico medio (MSE) di rete e persistenza sugli stessi punti di validazione</td></tr>
+</tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>serie</th><th class="num">rete</th><th class="num">persistenza</th><th>la rete serve?</th></tr></thead><tbody><tr><td><code>linear</code></td><td class="num">0,0029</td><td class="num">0,0056</td><td>sì, 48 % meno errore</td></tr><tr><td><code>sine</code></td><td class="num">0,0033</td><td class="num">0,0060</td><td>sì, 45 % meno errore</td></tr><tr><td><code>cosine</code></td><td class="num">0,0034</td><td class="num">0,0059</td><td>sì, 42 % meno errore</td></tr><tr><td><code>cube</code></td><td class="num">0,0098</td><td class="num">0,0056</td><td><b>no</b>, 75 % più errore</td></tr><tr><td><code>mix</code></td><td class="num">0,0037</td><td class="num">0,0057</td><td>sì, 35 % meno errore</td></tr></tbody></table></div>
+<p>Sul cubo la rete perde: in validazione i valori escono dall'intervallo visto in training, e la rete non sa andare oltre ciò che ha visto.</p>
+</section>
+<section id="cosa"><h2>Cosa si può fare</h2>
+<div class="tablewrap"><table><thead><tr><th>cosa</th><th>comando</th></tr></thead><tbody><tr><td>la sfida su un'altra serie</td><td><code>uv run python -m __PACKAGE__ data.kind=sine</code></td></tr><tr><td>la sfida su tutte le serie</td><td><code>uv run python -m __PACKAGE__ -m data.kind=linear,sine,cosine,cube,mix</code></td></tr><tr><td>una rete più grande</td><td><code>uv run python -m __PACKAGE__ model.hidden=128</code></td></tr><tr><td>cercare la rete che batte di più la persistenza</td><td><code>uv run python -m __PACKAGE__ mode=tune</code></td></tr><tr><td>la sfida sulla tua serie</td><td><code>uv run python -m __PACKAGE__ data.source=dati.csv data.column=valore</code></td></tr><tr><td>test</td><td><code>uv run pytest</code></td></tr></tbody></table></div>
+</section>
+<section id="come"><h2>Come è fatto</h2>
+<pre class="tree">__NAME__/
+├── <a href="src/__PACKAGE__/">src/__PACKAGE__/</a>
+│   ├── <a href="src/__PACKAGE__/conf/config.yaml">conf/config.yaml</a>   <span>serie, finestra, rete, epoche: cambiabili da riga di comando</span>
+│   ├── <a href="src/__PACKAGE__/data.py">data.py</a>            <span>le 5 serie, le finestre da 32 punti, lo split nel tempo</span>
+│   ├── <a href="src/__PACKAGE__/model.py">model.py</a>           <span>la rete a 3 livelli</span>
+│   ├── <a href="src/__PACKAGE__/train.py">train.py</a>           <span>allena la rete e calcola la persistenza sugli stessi punti</span>
+│   ├── <a href="src/__PACKAGE__/tune.py">tune.py</a>            <span>cerca la rete migliore (Optuna)</span>
+│   ├── <a href="src/__PACKAGE__/registry.py">registry.py</a>        <span>serie e reti scelte per nome dal config</span>
+│   └── <a href="src/__PACKAGE__/track.py">track.py</a>           <span>tempo e spazio di ogni step, in runs/steps.jsonl</span>
+├── <a href="tests/">tests/</a>                 <span>test veloci di ogni pezzo</span>
+├── <a href="DOC/README.md">DOC/</a>                   <span>la documentazione</span>
+├── <a href="CHANGELOG.md">CHANGELOG.md</a>           <span>una sezione per versione</span>
+└── pyproject.toml         <span>dipendenze e versione</span></pre>
+
+</section>
+<section id="doc"><h2>Documentazione</h2>
+<p>Tutto in <a href="DOC/README.md"><code>DOC/</code></a>: chi usa parte dal <a href="DOC/1_MANUALE.md">MANUALE</a>, chi sviluppa dalla <a href="DOC/0_DEV_ROADMAP.md">DEV_ROADMAP</a>.</p>
+</section>
+</main>
+<script>
+"use strict";
+
+document.addEventListener("click", async e => {             // pulsanti Copia
+  const b = e.target.closest(".copy"); if (!b) return;
+  const text = b.parentElement.querySelector("pre").innerText.trim();
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch {
+    const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove();
+  }
+  b.textContent = ok ? "Copiato" : "Non copiato"; b.classList.toggle("done", ok);
+  setTimeout(() => { b.textContent = "Copia"; b.classList.remove("done"); }, 1400);
+});
+(() => {                                                     // la voce del menu della sezione che stai leggendo
+  const links = [...document.querySelectorAll("header nav a[href^='#']")];
+  const spy = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-80px 0px -60% 0px" });
+  links.forEach(a => { const s = document.getElementById(a.getAttribute("href").slice(1)); if (s) spy.observe(s); });
+})();
+</script>
+</body>
+</html>

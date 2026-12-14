@@ -1,74 +1,80 @@
 # Skeleton
 
-Cartella di riferimento per cominciare un nuovo progetto nel modo più veloce: un comando crea la cartella, il codice di partenza già funzionante, la documentazione in `DOC/` e il primo commit. Se richiesto, anche il repository su GitHub.
+Un comando per cominciare al meglio un nuovo progetto, partendo da una struttura di default scelta in base al task. Crea la cartella, il codice di partenza già funzionante, la documentazione in `DOC/` e il primo commit. Se richiesto, crea anche il repository su GitHub.
+
+Questo README è anche in [README.html](README.html): più comodo nel browser, con un compositore del comando.
 
 ## Uso
 
-Dalla cartella di Skeleton, senza installare nulla:
-
-```bash
-python3 skeleton kind=library name=dsipts3 gh=private
-```
-
-Oppure installato una volta come comando, da usare ovunque:
+Installa il comando una volta:
 
 ```bash
 uv tool install --editable ~/Projects/Skeleton
 ```
 
+Poi crea un progetto da qualsiasi cartella:
+
 ```bash
-skeleton kind=analysis name=report_vendite dest=~/FBK
+skeleton kind=library name=mio_progetto gh=private
 ```
+
+Il progetto nasce in `<dest>/<name>`. Senza `dest`, accanto a Skeleton: con Skeleton in `~/Projects/Skeleton`, in `~/Projects/<name>`.
+
+Senza installare nulla funziona anche dalla cartella di Skeleton: `python3 skeleton kind=… name=…`.
 
 | argomento | valori | default |
 |---|---|---|
 | `kind` | `library`, `analysis`, `website` | obbligatorio |
-| `name` | nome della cartella (e del repository) | obbligatorio |
+| `name` | nome della cartella (e del repository): lettere, cifre, `-` e `_` | obbligatorio |
 | `gh` | `private` o `public`: crea il repository su GitHub e fa il push | solo in locale |
-| `dest` | dove creare la cartella | la cartella corrente |
+| `dest` | dove creare la cartella | la cartella che contiene Skeleton, es. `~/Projects` |
 | `dry` | `true`: mostra cosa farebbe, senza fare nulla | `false` |
 
-Gli argomenti sono coppie `chiave=valore`, come in Hydra: il comando si legge come i progetti che crea.
+Gli argomenti sono coppie `chiave=valore`, come in Hydra.
 
 ## I tipi di progetto
 
-Ogni tipo ha un esempio minimo che si esegue in pochi minuti e mostra il cuore di quel tipo di progetto.
+Ogni tipo è un progetto piccolo e vero. Il suo toy-example si prova in pochi minuti e non usa funzioni avanzate. La cartella `kinds/<kind>/` è già il progetto che verrà generato.
 
-| kind | per | esempio di partenza | si prova con |
+| kind | per | toy-example | si prova con |
 |---|---|---|---|
-| `library` | librerie Python versionate | rete neurale a 3 livelli (torch, Lightning) che prevede serie sintetiche (lineare, seno, coseno, cubo, mix); Hydra e OmegaConf per la configurazione, Optuna per gli iperparametri; design pattern dichiarati (Registry, Strategy, Template Method, Facade) | `uv sync && uv run python -m <nome>` |
-| `analysis` | analisi di dati, come i report per un cliente | quali formati di file usiamo, perché sono nati, quanto pesano, cosa fa lo zip, RAM o disco; funzioni in `.py`, flusso nei notebook, testo in `.md`, report in `.html` | `uv sync && uv run python pipeline.py` |
-| `website` | siti con frontend e backend | un sito che spiega come funzionano i siti: richieste, risposte, statico e dinamico, stato sul server | `python3 backend/server.py` |
+| [`library`](kinds/library/README.md) | librerie Python versionate | una rete neurale contro la persistenza: chi prevede meglio il prossimo punto di una serie | `uv sync && uv run python -m <nome>` |
+| [`analysis`](kinds/analysis/README.md) | analisi di dati, come i report per un cliente | quanto pesano i formati di file, cosa fa lo zip, RAM o disco; dai notebook a un report HTML | `uv sync && uv run python pipeline.py` |
+| [`website`](kinds/website/README.md) | siti con frontend e backend | un sito che spiega come funzionano i siti | `python3 backend/server.py` |
 
-Ogni progetto generato contiene:
-- il codice del tipo scelto, con tempo e spazio di ogni step registrati in un log;
-- `DOC/`, con le sezioni di manuale e progetto già compilate per quel tipo;
-- `.skeleton.json`: tipo e versione di Skeleton da cui è nato;
-- un repository git su `main` con il primo commit.
+Ogni kind ha:
+- `README.md` e `README.html`: come è fatto e come si prova;
+- `example.html`: cosa fa il toy-example, con i risultati di un'esecuzione vera;
+- `DOC/`: la documentazione completa del toy-example.
 
-## Versioni e sottocategorie
-
-- **Versione di Skeleton**: `pyproject.toml` e `skeleton/__init__.py`, più un tag git `vX.Y.Z`. Ogni progetto la registra in `.skeleton.json`: si sa sempre da quale modello è nato.
-- **Sottocategorie: per ora no.** Un nuovo `kind` nasce quando il cuore del progetto è diverso, non per una variante di libreria. Se due progetti dello stesso tipo divergono davvero (es. una libreria senza deep learning), si aggiunge un `kind` nuovo, es. `library-minimal`.
+Il progetto generato è una copia del kind, con il nome scelto al posto dei token (`__NAME__`, `__PACKAGE__`, …). In più ha `.skeleton.json` (tipo, versione e commit di Skeleton da cui è nato) e un repository git su `main` con il primo commit.
 
 ## Struttura
 
 ```
 Skeleton/
-├── README.md          questo file
-├── DOC/               il modello della documentazione, copiato in ogni progetto
-├── skeleton/          il comando (solo libreria standard Python)
-│   ├── cli.py         gli argomenti chiave=valore
-│   └── generate.py    la pipeline: file, DOC, .skeleton.json, git, GitHub
-└── kinds/
-    └── <kind>/
-        ├── files/     i file del progetto; __NAME__ e __PACKAGE__ diventano il nome scelto
-        └── snippets/  le sezioni di DOC compilate per questo tipo
+├── README.md, README.html   questo file
+├── DOC/                     la documentazione di Skeleton, come progetto a sé
+├── kinds/                   i tipi di progetto
+│   └── <kind>/              un progetto completo: è ciò che il comando copia
+│       ├── README.md, README.html
+│       ├── example.html     il toy-example spiegato, con risultati veri
+│       ├── DOC/             la documentazione del toy-example
+│       └── …                il codice: src/, notebooks/, backend/, …
+├── skeleton/                il comando, solo libreria standard Python
+│   ├── cli.py               gli argomenti chiave=valore
+│   └── generate.py          copia il kind, completa DOC/, scrive .skeleton.json, fa il commit
+├── template/DOC/            come deve essere strutturata una documentazione per essere efficace
+└── pyproject.toml           versione e comando skeleton
 ```
 
-**Aggiungere un tipo:** una cartella `kinds/<nuovo>/files/` con un esempio che funziona, e i file di `snippets/` per le sezioni di `DOC` segnate con `<!-- skeleton:nome -->` (`install`, `quickstart`, `usage`, `system`, `structure`, `git`). Le sezioni senza snippet restano quelle del modello.
+**Aggiungere un tipo:** una cartella `kinds/<nuovo>/` con un progetto che funziona, il suo `README.md` e la sua `DOC/`, scritta seguendo `template/DOC/`. Ciò che il `.gitignore` del kind esclude non viene copiato. Un file del modello che manca nella `DOC/` del kind arriva da `template/DOC/`. Nel kind il `pyproject.toml` si chiama `pyproject.template.toml`, così un IDE come PyCharm non lo scambia per un progetto; il comando lo copia con il nome giusto.
 
-## Documentazione e regole
+**Sottocategorie: per ora no.** Un nuovo kind nasce quando il cuore del progetto è diverso, non per una variante: se due librerie divergono davvero, si aggiunge `library-minimal`.
 
-- Il modello della documentazione e il suo rationale sono in [`DOC/README.md`](DOC/README.md).
-- Strategia git di Skeleton: un ramo `main`, un commit per punto chiuso, messaggi di una riga in italiano `[ADD]: …`, `[MOD]: …`, `[DEL]: …`, un tag `vX.Y.Z` per ogni versione.
+## Documentazione
+
+- [`DOC/`](DOC/README.md) documenta Skeleton: chi lo usa parte dal [MANUALE](DOC/1_MANUALE.md), chi lo sviluppa dalla [DEV_ROADMAP](DOC/0_DEV_ROADMAP.md).
+- [`template/DOC/`](template/DOC/README.md) è la versione di partenza della documentazione usata nei vari kind. Nel nuovo progetto arriva compilata per il toy-example; poi si compila o si completa in base alle necessità. Le regole con cui è scritta sono in [RATIONALE.md](template/DOC/RATIONALE.md). Una copia non compilata, da usare anche fuori da Skeleton, sta in `~/Projects/DOC`.
+- **Versione:** in `pyproject.toml` e `skeleton/__init__.py`, più un tag `vX.Y.Z`. Ogni progetto la registra in `.skeleton.json`.
+- **Git:** un ramo `main`, un commit per punto chiuso, messaggi di una riga in italiano `[ADD]: …`, `[MOD]: …`, `[DEL]: …`.

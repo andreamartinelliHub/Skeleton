@@ -16,7 +16,8 @@ USAGE = f"""skeleton {__version__}: start a new project from a tested template.
   name   name of the new folder (and of the GitHub repository)
   gh     private or public: also creates the repository on GitHub and pushes;
          omitted: local only
-  dest   where to create the folder (default: the current folder)
+  dest   where to create the folder (default: the folder that holds Skeleton,
+         e.g. ~/Projects; installed from a wheel: the current folder)
   dry    true: show what would happen, change nothing
 
 Example:
@@ -47,6 +48,6 @@ def main(argv: list[str] | None = None) -> int:
     if "kind" not in args or "name" not in args:
         raise SystemExit(f"kind= and name= are required\n\n{USAGE}")
     opts = Options(kind=args["kind"], name=args["name"], gh=args.get("gh"),
-                   dest=args.get("dest", "."), dry=args.get("dry", "false").lower() in ("1", "true", "yes"))
+                   dest=args.get("dest"), dry=args.get("dry", "false").lower() in ("1", "true", "yes"))
     generate(opts)
     return 0
