@@ -4,7 +4,7 @@
 
 ## 1. Stato
 
-Versione **v0.2.0** del **2026-12-11**, più le modifiche in corso del 2026-12-14 ([§6](#6-storia)).
+Versione **v0.3.0** del **2026-12-14** ([§6](#6-storia)).
 
 | componente | stato | nota |
 |---|---|---|
@@ -17,18 +17,18 @@ Versione **v0.2.0** del **2026-12-11**, più le modifiche in corso del 2026-12-1
 | installazione come comando | fatto | `uv tool install --editable`; wheel verificato |
 | `gh=` | parziale | scritto, non verificato in automatico |
 | test automatici di Skeleton | da fare | oggi le verifiche sono a mano ([VALIDAZIONE](3_VALIDAZIONE.md)) |
-| tag di versione | da fare | nessun tag `vX.Y.Z` nel repository |
+| tag di versione | parziale | `v0.3.0`; manca `v0.2.0` |
 
 ## 2. Prossimi passi
 
 | priorità | cosa | perché | dipende da | decisione |
 |---|---|---|---|---|
-| 1 | rilasciare v0.3.0: versione in `pyproject.toml` e `skeleton/__init__.py`, tag `v0.3.0` (e `v0.2.0` sul commit `e9cbef3`) | i progetti generati oggi registrano `0.2.0` ma hanno una DOC diversa | — | [S4](#s4) |
+| 1 | tag `v0.2.0` sul commit `e9cbef3` | i progetti nati prima della v0.3.0 registrano `0.2.0`: il tag permette di ritrovare quel blueprint | — | [S4](#s4) |
 | 2 | test di Skeleton: genera ogni kind in una cartella temporanea, controlla token e segnaposto, avvia `website` e i test di `library` | le verifiche di oggi si ripetono a mano a ogni modifica | — | [P2](#p2) |
 | 3 | se uno step fallisce, cancellare la cartella creata | oggi un errore di git o di `gh` lascia una cartella a metà, e il rilancio dice `already exists` | — | [S1](#s1) |
 | 4 | con `gh=public`, avvisare se `user.email` non è un indirizzo noreply | l'email di lavoro finirebbe nella storia pubblica | — | — |
 | 5 | un controllo che i titoli delle DOC dei kind seguano il modello | se il modello cambia, le DOC dei kind restano indietro senza avvisare | 2 | [S3](#s3) |
-| 6 | da decidere: aggiornare un progetto già generato a partire dal commit in `.skeleton.json` | oggi le novità dei blueprint non arrivano ai progetti esistenti | 1 | [S4](#s4) |
+| 6 | da decidere: aggiornare un progetto già generato a partire dal commit in `.skeleton.json` | oggi le novità dei blueprint non arrivano ai progetti esistenti | — | [S4](#s4) |
 
 ## 3. Decisioni di fondo
 
@@ -146,7 +146,7 @@ P = problema (dati, dominio) · S = soluzione (codice, struttura, strumenti).
 
 | versione | data | cosa cambia | decisioni |
 |---|---|---|---|
-| in corso | 2026-12-14 | modello spostato in `template/DOC/`; ogni kind con la DOC completa del suo toy-example al posto degli snippet; token `__AUTHOR__`; `DOC/` documenta Skeleton; autore in `pyproject.toml`; copia del modello in `~/Projects/DOC`; ogni kind è il progetto che genera, con `README.md`, `README.html` ed `example.html`; `README.html` di Skeleton con il compositore del comando; senza `dest=` il progetto nasce accanto a Skeleton; regole della documentazione in `DOC/RATIONALE.md`, per macro argomenti; `pyproject.template.toml` nei kind | P3, S3, S8 |
+| v0.3.0 | 2026-12-14 | modello spostato in `template/DOC/`; ogni kind con la DOC completa del suo toy-example al posto degli snippet; token `__AUTHOR__`; `DOC/` documenta Skeleton; autore in `pyproject.toml`; copia del modello in `~/Projects/DOC`; ogni kind è il progetto che genera, con `README.md`, `README.html` ed `example.html`; `README.html` di Skeleton con il compositore del comando; senza `dest=` il progetto nasce accanto a Skeleton; regole della documentazione in `DOC/RATIONALE.md`, per macro argomenti; `pyproject.template.toml` nei kind | P3, S3, S8 |
 | v0.2.0 | 2026-12-11 | comando `skeleton`, tre blueprint con toy-example, DOC con le sezioni d'uso compilate dagli snippet, `.skeleton.json` | P1, P2, S1, S2, S4 |
 | v0.1.0 | 2025-05-08 | primo scheletro da copiare a mano: `main.py` in `src/`, uv, un notebook | — |
 

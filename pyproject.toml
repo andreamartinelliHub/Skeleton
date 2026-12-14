@@ -1,6 +1,6 @@
 [project]
 name = "skeleton"
-version = "0.2.0"
+version = "0.3.0"
 description = "Starts a new project (library, analysis, website) from tested templates, with its DOC folder"
 readme = "README.md"
 authors = [{ name = "Andrea Martinelli" }]
